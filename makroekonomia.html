@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Makroekonómia – Štúdijný Sprievodca</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f1b2d;
+  --navy2: #162236;
+  --navy3: #1e2f45;
+  --gold: #c9a84c;
+  --gold2: #e8c66a;
+  --cream: #f7f3ec;
+  --cream2: #ede8df;
+  --text: #1a1a2e;
+  --text2: #4a4a6a;
+  --accent: #c05c2e;
+  --green: #2e7d52;
+  --sidebar: 280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Source Serif 4',Georgia,serif;background:var(--cream);color:var(--text);display:flex;min-height:100vh;overflow-x:hidden}
+
+/* SIDEBAR */
+#sidebar{width:var(--sidebar);background:var(--navy);color:#e8e4dc;display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100;transition:transform .3s}
+.sidebar-header{padding:28px 24px 20px;border-bottom:1px solid rgba(201,168,76,.25)}
+.sidebar-header h1{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--gold);line-height:1.3}
+.sidebar-header p{font-size:.75rem;color:#9a9ab0;margin-top:4px;font-style:italic}
+.sidebar-search{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
+.sidebar-search input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:6px;color:#e8e4dc;padding:7px 12px;font-size:.8rem;font-family:inherit;outline:none}
+.sidebar-search input::placeholder{color:#6a6a8a}
+nav{flex:1;padding:8px 0}
+.nav-section{padding:10px 16px 4px;font-size:.65rem;font-weight:600;letter-spacing:.12em;color:#6a6a8a;text-transform:uppercase}
+nav a{display:flex;align-items:center;gap:10px;padding:9px 16px;color:#c8c4bc;text-decoration:none;font-size:.83rem;font-family:'Source Serif 4',serif;border-left:3px solid transparent;transition:all .2s;line-height:1.3}
+nav a .num{width:20px;height:20px;border-radius:50%;background:rgba(201,168,76,.15);color:var(--gold);font-size:.7rem;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+nav a:hover{background:rgba(255,255,255,.06);color:#fff;border-left-color:rgba(201,168,76,.5)}
+nav a.active{background:rgba(201,168,76,.12);color:var(--gold2);border-left-color:var(--gold)}
+.sidebar-footer{padding:16px;border-top:1px solid rgba(255,255,255,.07);font-size:.72rem;color:#5a5a7a;line-height:1.5}
+
+/* MAIN */
+#main{margin-left:var(--sidebar);flex:1;min-height:100vh}
+.top-bar{background:var(--cream);border-bottom:1px solid var(--cream2);padding:14px 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.top-bar h2{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--text2)}
+.progress-pill{background:var(--navy);color:var(--gold);font-size:.75rem;padding:4px 12px;border-radius:20px;font-family:'JetBrains Mono',monospace}
+
+/* SECTIONS */
+.section{display:none;padding:40px 48px 80px;max-width:900px}
+.section.active{display:block}
+.section-hero{margin-bottom:36px}
+.section-hero h2{font-family:'Playfair Display',serif;font-size:2rem;color:var(--navy);margin-bottom:8px}
+.section-hero .subtitle{font-size:1rem;color:var(--text2);font-style:italic;border-left:3px solid var(--gold);padding-left:14px}
+
+/* CARDS */
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.card{background:#fff;border:1px solid var(--cream2);border-radius:10px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.card h4{font-family:'Playfair Display',serif;font-size:1rem;color:var(--navy);margin-bottom:8px}
+.card p{font-size:.88rem;color:var(--text2);line-height:1.65}
+.card.gold{border-left:4px solid var(--gold);background:linear-gradient(135deg,#fffdf5,#fff)}
+.card.accent{border-left:4px solid var(--accent)}
+.card.green{border-left:4px solid var(--green)}
+
+/* FORMULA BOX */
+.formula{background:var(--navy);color:var(--gold2);font-family:'JetBrains Mono',monospace;font-size:.9rem;padding:16px 20px;border-radius:8px;margin:16px 0;line-height:1.8;border-left:4px solid var(--gold)}
+.formula .label{font-family:'Source Serif 4',serif;font-size:.75rem;color:#8a8aaa;margin-bottom:6px;display:block}
+
+/* DEFINITION */
+.definition{background:linear-gradient(135deg,#fff9ee,#fffcf5);border:1px solid rgba(201,168,76,.3);border-radius:8px;padding:16px 20px;margin:16px 0}
+.definition .term{font-weight:600;color:var(--navy);font-size:.95rem}
+.definition p{font-size:.87rem;color:var(--text2);margin-top:6px;line-height:1.65}
+
+/* KEY POINTS LIST */
+.key-list{list-style:none;margin:16px 0}
+.key-list li{padding:8px 0 8px 24px;position:relative;font-size:.88rem;color:var(--text2);border-bottom:1px solid var(--cream2);line-height:1.6}
+.key-list li:before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:.8rem;top:9px}
+
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.85rem}
+.data-table th{background:var(--navy);color:var(--gold);padding:10px 14px;text-align:left;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:.8rem;letter-spacing:.05em}
+.data-table td{padding:9px 14px;border-bottom:1px solid var(--cream2);color:var(--text2)}
+.data-table tr:hover td{background:#fffbf0}
+
+/* HEADING LEVELS */
+h3{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--navy);margin:28px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--cream2)}
+h4{font-size:.95rem;font-weight:600;color:var(--navy);margin:18px 0 8px}
+
+/* BADGE */
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.7rem;font-family:'JetBrains Mono',monospace;font-weight:500;letter-spacing:.05em}
+.badge-gold{background:rgba(201,168,76,.15);color:#8a6010;border:1px solid rgba(201,168,76,.3)}
+.badge-red{background:rgba(192,92,46,.1);color:var(--accent);border:1px solid rgba(192,92,46,.2)}
+.badge-green{background:rgba(46,125,82,.1);color:var(--green);border:1px solid rgba(46,125,82,.2)}
+
+/* QUIZ */
+#quiz-section{padding:40px 48px 80px;display:none;max-width:900px}
+#quiz-section.active{display:block}
+.flashcard{background:#fff;border:1px solid var(--cream2);border-radius:14px;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;padding:36px;cursor:pointer;transition:transform .4s,box-shadow .3s;perspective:1000px;position:relative;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.flashcard:hover{box-shadow:0 8px 30px rgba(0,0,0,.1)}
+.flashcard-inner{transition:transform .5s;transform-style:preserve-3d;width:100%;min-height:160px;position:relative}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.fc-front,.fc-back{backface-visibility:hidden;position:absolute;width:100%;top:50%;transform:translateY(-50%)}
+.fc-back{transform:rotateY(180deg) translateY(-50%)}
+.fc-front h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--navy);margin:0 0 8px}
+.fc-front p{font-size:.8rem;color:#9a9ab0;font-style:italic}
+.fc-back p{font-size:.95rem;color:var(--text2);line-height:1.7}
+.fc-back .answer-label{font-size:.7rem;font-family:'JetBrains Mono',monospace;color:var(--gold);letter-spacing:.1em;margin-bottom:8px;display:block}
+.quiz-controls{display:flex;gap:12px;margin-top:20px;justify-content:center}
+.btn{padding:10px 24px;border-radius:8px;border:none;cursor:pointer;font-family:'Source Serif 4',serif;font-size:.88rem;transition:all .2s}
+.btn-primary{background:var(--navy);color:var(--gold);border:1px solid rgba(201,168,76,.3)}
+.btn-primary:hover{background:var(--navy3);transform:translateY(-1px)}
+.btn-secondary{background:var(--cream2);color:var(--text)}
+.btn-secondary:hover{background:#d8d3ca}
+.quiz-counter{text-align:center;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--text2);margin-bottom:16px}
+
+/* PROGRESS BAR */
+.topic-progress{display:flex;gap:4px;margin-bottom:20px}
+.tp-dot{width:8px;height:8px;border-radius:50%;background:var(--cream2);transition:background .3s}
+.tp-dot.done{background:var(--gold)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  #sidebar{transform:translateX(-100%)}
+  #sidebar.open{transform:none}
+  #main{margin-left:0}
+  .section,.section.active{padding:24px 20px 60px}
+  .card-grid{grid-template-columns:1fr}
+  .section-hero h2{font-size:1.5rem}
+}
+
+/* DIAGRAM */
+.diagram{background:var(--navy2);border-radius:10px;padding:24px;margin:20px 0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:#a8b4c8;line-height:2;border:1px solid rgba(255,255,255,.06)}
+.diagram .axis{color:var(--gold);font-weight:500}
+.diagram .curve{color:#7ec8a0}
+.diagram .shift{color:#f09070}
+
+/* TIMELINE */
+.timeline{margin:20px 0}
+.tl-item{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--cream2)}
+.tl-year{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--gold);min-width:50px;padding-top:2px}
+.tl-content{font-size:.87rem;color:var(--text2);line-height:1.6}
+.tl-content strong{color:var(--navy)}
+
+/* HAMBURGER */
+.hamburger{display:none;position:fixed;top:12px;left:12px;z-index:200;background:var(--navy);border:none;border-radius:6px;padding:8px;cursor:pointer;color:var(--gold)}
+@media(max-width:768px){.hamburger{display:flex;flex-direction:column;gap:5px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--gold)}
+#quiz-section{padding:24px 20px 60px}}
+
+/* GRAPHS */
+.graph-wrap{background:var(--navy);border-radius:10px;margin:22px 0;overflow:hidden;border:1px solid rgba(255,255,255,.07);box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.graph-wrap canvas{display:block;width:100%;height:280px;cursor:default}
+.graph-wrap canvas.tall{height:320px}
+.graph-caption{padding:8px 16px 10px;font-size:.73rem;color:#5a6a8a;font-family:'JetBrains Mono',monospace;border-top:1px solid rgba(255,255,255,.05);letter-spacing:.03em}
+</style>
+</head>
+<body>
+
+<button class="hamburger" onclick="toggleSidebar()" aria-label="Menu">
+  <span></span><span></span><span></span>
+</button>
+
+<aside id="sidebar">
+  <div class="sidebar-header">
+    <h1>Makroekonómia</h1>
+    <p>Štúdijný sprievodca · SKE/MAK</p>
+  </div>
+  <div class="sidebar-search">
+    <input type="text" id="searchInput" placeholder="Hľadať pojem…" oninput="searchTopics(this.value)">
+  </div>
+  <nav id="navLinks">
+    <div class="nav-section">Kapitoly</div>
+    <a href="#" onclick="show(0)" class="active"><span class="num">1</span>Základy makroekonómie</a>
+    <a href="#" onclick="show(1)"><span class="num">2</span>Meranie výkonnosti – HDP</a>
+    <a href="#" onclick="show(2)"><span class="num">3</span>Spotreba, úspory, investície</a>
+    <a href="#" onclick="show(3)"><span class="num">4</span>Hospodársky cyklus</a>
+    <a href="#" onclick="show(4)"><span class="num">5</span>Agregátny dopyt a ponuka</a>
+    <a href="#" onclick="show(5)"><span class="num">6</span>Makroek. rovnováha</a>
+    <a href="#" onclick="show(6)"><span class="num">7</span>Inflácia</a>
+    <a href="#" onclick="show(7)"><span class="num">8</span>Trh práce &amp; nezamestnanosť</a>
+    <a href="#" onclick="show(8)"><span class="num">9</span>Hospodárska politika</a>
+    <a href="#" onclick="show(9)"><span class="num">10</span>Medzinárodný obchod</a>
+    <div class="nav-section" style="margin-top:8px">Precvičovanie</div>
+    <a href="#" onclick="showQuiz()"><span class="num" style="background:rgba(192,92,46,.2);color:var(--accent)">✦</span>Kartičky &amp; Kvíz</a>
+  </nav>
+  <div class="sidebar-footer">
+    Lit.: Muchová (2021) · Jurečka (2017) · Lisý (2016) · Mankiw (2019) · Blanchard (2011)
+  </div>
+</aside>
+
+<main id="main">
+  <div class="top-bar">
+    <h2 id="topBarTitle">Základy makroekonómie</h2>
+    <span class="progress-pill" id="progressPill">1 / 10</span>
+  </div>
+
+  <!-- ═══════════════════════════════════════ SECTION 0 ═══ -->
+  <div class="section active" id="sec0">
+    <div class="section-hero">
+      <h2>Základy makroekonómie</h2>
+      <p class="subtitle">Teoretické východiská, história a kľúčové školy ekonomického myslenia</p>
+    </div>
+
+    <div class="definition">
+      <span class="term">Makroekonómia</span>
+      <p>Makroekonómia je odvetvie ekonómie, ktoré skúma ekonomiku ako celok – celkovú produkciu, zamestnanosť, cenovú hladinu, ekonomický rast a medzinárodné ekonomické vzťahy. Na rozdiel od mikroekonómie (správanie jednotlivcov a firiem) sa zameriava na agregátne ukazovatele.</p>
+    </div>
+
+    <h3>Makroekonómia vs. Mikroekonómia</h3>
+    <div class="card-grid">
+      <div class="card gold">
+        <h4>Makroekonómia</h4>
+        <p>Agregátne veličiny: HDP, inflácia, nezamestnanosť, platobná bilancia, úrokové sadzby, hospodársky rast.</p>
+      </div>
+      <div class="card accent">
+        <h4>Mikroekonómia</h4>
+        <p>Správanie jednotlivých subjektov: domácnosti, firmy, ceny jednotlivých tovarov, trhy.</p>
+      </div>
+    </div>
+
+    <h3>Hlavné makroekonomické ciele</h3>
+    <ul class="key-list">
+      <li><strong>Ekonomický rast</strong> – rast reálneho HDP v čase</li>
+      <li><strong>Plná zamestnanosť</strong> – nízka miera nezamestnanosti (blízka prirodzenej miere)</li>
+      <li><strong>Cenová stabilita</strong> – nízka a predvídateľná inflácia (ECB cieľ ≈ 2 %)</li>
+      <li><strong>Vonkajšia rovnováha</strong> – rovnovážna platobná bilancia, stabilný menový kurz</li>
+      <li><strong>Spravodlivé rozdelenie príjmov</strong> – sociálna súdržnosť</li>
+    </ul>
+
+    <h3>História makroekonomického myslenia</h3>
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-year">1776</span><div class="tl-content"><strong>Adam Smith</strong> – „Bohatstvo národov": trh ako „neviditeľná ruka", klasická ekonómia</div></div>
+      <div class="tl-item"><span class="tl-year">1871</span><div class="tl-content"><strong>Neoklasická ekonómia</strong> – marginálna analýza (Marshall, Walras, Menger); trhy sú samovyrovnávajúce</div></div>
+      <div class="tl-item"><span class="tl-year">1936</span><div class="tl-content"><strong>John Maynard Keynes</strong> – „Všeobecná teória": štát má aktívne zasahovať do ekonomiky; AD riadi output</div></div>
+      <div class="tl-item"><span class="tl-year">1956</span><div class="tl-content"><strong>Milton Friedman</strong> – Monetarizmus: peňažná zásoba určuje infláciu; pravidlo rastu Ms</div></div>
+      <div class="tl-item"><span class="tl-year">1970s</span><div class="tl-content"><strong>Nová klasická ekonómia</strong> – racionálne očakávania (Lucas, Sargent); trhy sa čistia okamžite</div></div>
+      <div class="tl-item"><span class="tl-year">1980s</span><div class="tl-content"><strong>Nová keynesiánska ekonómia</strong> – ceny sú „lepkavé"; zdôvodňuje stabilizačnú politiku</div></div>
+      <div class="tl-item"><span class="tl-year">2008</span><div class="tl-content"><strong>Globálna finančná kríza</strong> – renesancia keynesiánstva; limity deregulačnej politiky</div></div>
+    </div>
+
+    <h3>Kľúčové makroekonomické školy</h3>
+    <table class="data-table">
+      <tr><th>Škola</th><th>Hlavná téza</th><th>Politika</th></tr>
+      <tr><td>Klasická</td><td>Trhy sa samovyrovnávajú; Say-ov zákon</td><td>Laissez-faire</td></tr>
+      <tr><td>Keynesiánska</td><td>AD určuje output; pasca likvidity</td><td>Fiškálna expanzia</td></tr>
+      <tr><td>Monetaristická</td><td>Inflácia je vždy peňažný jav</td><td>Pravidlo rastu Ms</td></tr>
+      <tr><td>Nová klasická</td><td>Racionálne očakávania; RBC</td><td>Minimálne intervencie</td></tr>
+      <tr><td>Nová keynesiánska</td><td>Lepkavé ceny, mzdová rigidit</td><td>Menová + fiškálna pol.</td></tr>
+    </table>
+
+    <div class="formula">
+      <span class="label">Základná makroekonómická identita (výdavková strana)</span>
+      Y = C + I + G + NX
+      <br><small style="color:#7a8aa0">Y=výstup, C=spotreba domácností, I=investície, G=vládne výdavky, NX=čistý export</small>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ SECTION 1 ═══ -->
+  <div class="section" id="sec1">
+    <div class="section-hero">
+      <h2>Meranie výkonnosti ekonomiky</h2>
+      <p class="subtitle">HDP, HNP, metódy výpočtu a reálna vs. nominálna hodnota</p>
+    </div>
+
+    <div class="definition">
+      <span class="term">Hrubý domáci produkt (HDP / GDP)</span>
+      <p>Celková peňažná hodnota všetkých finálnych statkov a služieb vyprodukovaných na území krajiny za určité obdobie (zvyčajne rok). Je najdôležitejším ukazovateľom ekonomickej výkonnosti.</p>
+    </div>
+
+    <h3>Tri metódy výpočtu HDP</h3>
+    <div class="card-grid">
+      <div class="card gold">
+        <h4>1. Výdavková metóda</h4>
+        <p>Sčíta všetky výdavky v ekonomike. <br><strong>HDP = C + I + G + NX</strong></p>
+      </div>
+      <div class="card accent">
+        <h4>2. Dôchodková metóda</h4>
+        <p>Sčíta všetky dôchodky (mzdy, zisky, renty, úroky). <br><strong>HDP = W + P + R + i + odpisy</strong></p>
+      </div>
+      <div class="card green">
+        <h4>3. Produkčná metóda</h4>
+        <p>Sčíta pridané hodnoty všetkých odvetví. <br><strong>HDP = Σ pridaná hodnota</strong></p>
+      </div>
+    </div>
+
+    <div class="formula">
+      <span class="label">Výdavková metóda – rozvinutý tvar</span>
+      HDP = C + I + G + (X − M)
+      <br>C = súkromná spotreba domácností
+      <br>I = hrubé domáce investície (vrátane zmeny zásob)
+      <br>G = vládne výdavky na tovary a služby
+      <br>X = export,  M = import,  NX = X − M = čistý export
+    </div>
+
+    <h3>HDP vs. HNP</h3>
+    <table class="data-table">
+      <tr><th>Ukazovateľ</th><th>Čo meria</th><th>Rozdiel</th></tr>
+      <tr><td><strong>HDP</strong></td><td>Produkcia na území krajiny</td><td>Územný princíp</td></tr>
+      <tr><td><strong>HNP</strong></td><td>Produkcia rezidentov krajiny</td><td>Národnostný princíp</td></tr>
+      <tr><td><strong>NNP</strong></td><td>HNP − odpisy</td><td>Čistý NP</td></tr>
+      <tr><td><strong>ND</strong></td><td>Národný dôchodok = NNP − nepriame dane</td><td>Súčet faktorových dôchodkov</td></tr>
+    </table>
+
+    <div class="formula">
+      <span class="label">Vzťah HDP a HNP</span>
+      HNP = HDP + čistý faktorový príjem zo zahraničia
+      <br>HNP = HDP + (príjmy rezidentov zo zahraničia − platby cudzincom z domácnosti)
+    </div>
+
+    <h3>Nominálny vs. Reálny HDP</h3>
+    <div class="graph-wrap"><canvas id="g-hdp"></canvas><div class="graph-caption">Graf: Nominálny vs. Reálny HDP — nominálny rastie rýchlejšie kvôli inflácii; reálny meria skutočný objem produkcie</div></div>
+    <div class="card-grid">
+      <div class="card">
+        <h4>Nominálny HDP</h4>
+        <p>Vypočítaný v bežných cenách sledovaného roku. Nezohľadňuje infláciu – nie je vhodný na medzičasové porovnanie.</p>
+      </div>
+      <div class="card gold">
+        <h4>Reálny HDP</h4>
+        <p>Vypočítaný v cenách základného roku (stálych cenách). Odráža skutočnú zmenu objemu produkcie.</p>
+      </div>
+    </div>
+
+    <div class="formula">
+      <span class="label">HDP deflátor (implicitný cenový index)</span>
+      HDP deflátor = (Nominálny HDP / Reálny HDP) × 100
+      <br><br>
+      <span class="label">Reálny HDP</span>
+      Reálny HDP = (Nominálny HDP / HDP deflátor) × 100
+    </div>
+
+    <h3>Ďalšie ukazovatele kvality života</h3>
+    <ul class="key-list">
+      <li><strong>HDP na obyvateľa (per capita)</strong> – HDP / počet obyvateľov; základné porovnanie životnej úrovne</li>
+      <li><strong>HDI – Human Development Index</strong> – kombinuje HDP/ob., vzdelanie a dĺžku života (UNDP)</li>
+      <li><strong>Gini koeficient</strong> – meria nerovnosť v rozdelení príjmov (0 = dokonalá rovnosť, 1 = max. nerovnosť)</li>
+      <li><strong>GNH – Gross National Happiness</strong> – alternatívny ukazovateľ (Bhután)</li>
+    </ul>
+
+    <h3>Limity HDP ako ukazovateľa blahobytu</h3>
+    <ul class="key-list">
+      <li>Nezohľadňuje tieňovú ekonomiku a domácu prácu</li>
+      <li>Nezahŕňa environmentálne náklady a degradáciu</li>
+      <li>Neodráža rozdelenie príjmov v spoločnosti</li>
+      <li>Nerozlišuje medzi „dobrými" a „zlými" výdavkami (napr. výdavky na havárie zvyšujú HDP)</li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════════════ SECTION 2 ═══ -->
+  <div class="section" id="sec2">
+    <div class="section-hero">
+      <h2>Spotreba, úspory a investície</h2>
+      <p class="subtitle">Keynesiánska funkcia spotreby, multiplikátor a determinanty investícií</p>
+    </div>
+
+    <h3>Keynesiánska funkcia spotreby</h3>
+    <div class="definition">
+      <span class="term">Funkcia spotreby</span>
+      <p>Opisuje vzťah medzi disponibilným dôchodkom domácností a ich spotrebou. Keynes predpokladal, že spotreba rastie s dôchodkom, ale pomaly (ľudia časť ušetria).</p>
+    </div>
+
+    <div class="formula">
+      <span class="label">Funkcia spotreby</span>
+      C = C₀ + MPC · Yd
+      <br>C₀ = autonómna spotreba (aj pri nulovom dôchodku)
+      <br>MPC = medzný sklon k spotrebe (0 &lt; MPC &lt; 1)
+      <br>Yd = disponibilný dôchodok (Y − T)
+      <br><br>
+      <span class="label">Medzný sklon k spotrebe (MPC)</span>
+      MPC = ΔC / ΔYd        (napr. 0,8 = z každého 1 € úspory 0,80 € je spotrebovaných)
+      <br><br>
+      <span class="label">Medzný sklon k úsporám (MPS)</span>
+      MPS = ΔS / ΔYd        MPC + MPS = 1
+    </div>
+
+    <h3>Funkcia úspor</h3>
+    <div class="formula">
+      <span class="label">Funkcia úspor</span>
+      S = −C₀ + MPS · Yd
+      <br>S = Yd − C     (úspory = dôchodok mínus spotreba)
+    </div>
+    <div class="graph-wrap"><canvas id="g-spotreba"></canvas><div class="graph-caption">Graf: Funkcia spotreby C = C₀ + MPC·Yd (MPC=0,8) — pod 45° čiarou sú mínus-úspory, nad ňou kladné úspory; break-even = bod rovnováhy spotreby a dôchodku</div></div>
+
+    <h3>Multiplikátor</h3>
+    <div class="definition">
+      <span class="term">Multiplikátor výdavkov (k)</span>
+      <p>Hovorí o koľkonásobku sa zmení HDP pri zmene autonómnych výdavkov (napr. vládnych investícií). Čím vyšší MPC, tým väčší multiplikátor.</p>
+    </div>
+    <div class="formula">
+      <span class="label">Jednoduchý multiplikátor (uzavretá ekonomika bez daní)</span>
+      k = 1 / (1 − MPC) = 1 / MPS
+      <br>Príklad: MPC = 0,8 → k = 1/(1−0,8) = 5
+      <br>ΔY = k · ΔI   →   ΔY = 5 · 100 = 500
+      <br><br>
+      <span class="label">Multiplikátor s daňami (t = daňová sadzba)</span>
+      k = 1 / (1 − MPC·(1−t))
+    </div>
+
+    <div class="graph-wrap"><canvas id="g-investicie"></canvas><div class="graph-caption">Graf: Investičná funkcia I = I₀ − b·r — rastúca úroková sadzba znižuje investície (záporný sklon); CB znižovaním r stimuluje I</div></div>
+
+    <h3>Investície</h3>
+    <div class="card-grid">
+      <div class="card gold">
+        <h4>Hrubé investície (I)</h4>
+        <p>Čisté investície + odpisy (náhrada opotrebovaného kapitálu). Zahŕňajú budovy, stroje, zásoby.</p>
+      </div>
+      <div class="card">
+        <h4>Čisté investície</h4>
+        <p>Prírastok kapitálového vybavenia. Ak čisté investície &gt; 0, kapitálová zásoba rastie.</p>
+      </div>
+    </div>
+
+    <h3>Determinanty investícií</h3>
+    <ul class="key-list">
+      <li><strong>Úroková sadzba (r)</strong> – vyššie r → nižšie investície (inverzný vzťah)</li>
+      <li><strong>Očakávaný výnos</strong> – budúca rentabilita kapitálu</li>
+      <li><strong>Podnikateľské očakávania</strong> – dôvera v budúci ekonomický vývoj</li>
+      <li><strong>Technologický pokrok</strong> – nové technológie zvyšujú produktivitu kapitálu</li>
+      <li><strong>Kapacitné využitie</strong> – firmy investujú viac pri vysokom využití kapacít</li>
+      <li><strong>Daňová politika</strong> – investičné stimuly, odpisy, korporátna daň</li>
+    </ul>
+
+    <div class="formula">
+      <span class="label">Úroková miera a investičná funkcia</span>
+      I = I₀ − b · r
+      <br>b = citlivosť investícií na zmenu úrokovej sadzby
+      <br>r = reálna úroková sadzba
+    </div>
+
+    <h3>Paradox šetrnosti (Keynes)</h3>
+    <div class="definition">
+      <span class="term">Paradox šetrnosti</span>
+      <p>Ak domácnosti zvýšia úspory (pokles MPC), klesá celková spotreba → klesá AD → klesá Y → v konečnom dôsledku klesajú aj úspory. Čo je racionálne pre jednotlivca, môže byť iracionálne pre ekonomiku ako celok.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ SECTION 3 ═══ -->
+  <div class="section" id="sec3">
+    <div class="section-hero">
+      <h2>Hospodársky cyklus</h2>
+      <p class="subtitle">Fázy cyklu, druhy cyklov, automatické stabilizátory</p>
+    </div>
+
+    <div class="definition">
+      <span class="term">Hospodársky (ekonomický) cyklus</span>
+      <p>Opakujúce sa striedanie období expanzie (rastu) a kontrakcie (poklesu) ekonomickej aktivity, merané zmenami reálneho HDP, zamestnanosti a ďalších makroekonomických ukazovateľov.</p>
+    </div>
+
+    <h3>Štyri fázy hospodárskeho cyklu</h3>
+    <table class="data-table">
+      <tr><th>Fáza</th><th>Charakteristika</th><th>HDP</th><th>Nezamestnanosť</th><th>Inflácia</th></tr>
+      <tr><td><span class="badge badge-green">Expanzia</span></td><td>Rast produkcie, zamestn., dôchodkov</td><td>↑</td><td>↓</td><td>↑ (tlak)</td></tr>
+      <tr><td><span class="badge badge-gold">Vrchol (peak)</span></td><td>Maximum cyklu; prehrievanie</td><td>max</td><td>min</td><td>max</td></tr>
+      <tr><td><span class="badge badge-red">Recesia</span></td><td>≥ 2 kvartály záporného rastu HDP</td><td>↓</td><td>↑</td><td>↓</td></tr>
+      <tr><td><span class="badge" style="background:#e8f0ff;color:#3040a0;border:1px solid #aabbee">Dno (trough)</span></td><td>Minimum cyklu; začiatok obnovy</td><td>min</td><td>max</td><td>min</td></tr>
+    </table>
+
+    <div class="graph-wrap"><canvas id="g-cyklus"></canvas><div class="graph-caption">Graf: Hospodársky cyklus — sínusová krivka reálneho HDP s fázami; prerušovaná čiara = potenciálny HDP (Y*); recesia = pokles pod Y*</div></div>
+
+    <h3>Druhy hospodárskych cyklov</h3>
+    <table class="data-table">
+      <tr><th>Cyklus</th><th>Trvanie</th><th>Príčina</th></tr>
+      <tr><td><strong>Kitchinov</strong></td><td>3 – 5 rokov</td><td>Zmeny zásob</td></tr>
+      <tr><td><strong>Juglarov</strong></td><td>7 – 11 rokov</td><td>Investície do fixného kapitálu</td></tr>
+      <tr><td><strong>Kuznetsov</strong></td><td>15 – 25 rokov</td><td>Stavebná aktivita, demografické vlny</td></tr>
+      <tr><td><strong>Kondratievov</strong></td><td>45 – 60 rokov</td><td>Technologické revolúcie (dlhé vlny)</td></tr>
+    </table>
+
+    <h3>Príčiny hospodárskych výkyvov</h3>
+    <div class="card-grid">
+      <div class="card gold">
+        <h4>Dopytové šoky</h4>
+        <p>Zmena spotrebiteľskej dôvery, vládnych výdavkov, exportu. Priamo ovplyvňujú AD.</p>
+      </div>
+      <div class="card accent">
+        <h4>Ponukové šoky</h4>
+        <p>Ceny energií (ropné krízy 1973, 1979), prírodné katastrofy, technologické zmeny.</p>
+      </div>
+    </div>
+
+    <h3>Automatické stabilizátory</h3>
+    <div class="definition">
+      <span class="term">Automatické stabilizátory</span>
+      <p>Fiškálne mechanizmy, ktoré automaticky (bez zákonodarného aktu) zmierňujú výkyvy HDP. V recesii znižujú dane a zvyšujú transfery; v expanzii naopak.</p>
+    </div>
+    <ul class="key-list">
+      <li><strong>Progresívna daň z príjmu</strong> – pri poklese Y klesajú dane viac ako proporcionálne</li>
+      <li><strong>Poistenie v nezamestnanosti</strong> – transfery rastú automaticky v recesii</li>
+      <li><strong>Sociálne dávky</strong> – počas poklesu sa zvyšujú, udržiavajú spotrebu</li>
+    </ul>
+
+    <div class="formula">
+      <span class="label">Okúnov zákon (empirická aproximácia)</span>
+      ΔU ≈ −0,5 · (ΔY − ΔY*)
+      <br>ΔU = zmena miery nezamestnanosti
+      <br>ΔY = reálny rast HDP,  ΔY* = potenciálny rast HDP
+      <br>Ak rast HDP o 1 % nad potenciálom → nezamestnanosť klesá ≈ o 0,5 p.b.
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ SECTION 4 ═══ -->
+  <div class="section" id="sec4">
+    <div class="section-hero">
+      <h2>Agregátny dopyt a agregátna ponuka</h2>
+      <p class="subtitle">Model AD–AS, krivky a ich posuny, rovnováha</p>
+    </div>
+
+    <div class="definition">
+      <span class="term">Agregátny dopyt (AD)</span>
+      <p>Celkové plánované výdavky všetkých sektorov ekonomiky na domáce tovary a služby pri rôznych cenových hladinách. AD = C + I + G + NX.</p>
+    </div>
+
+    <h3>Prečo má krivka AD záporný sklon?</h3>
+    <ul class="key-list">
+      <li><strong>Efekt reálneho bohatstva (Pigou)</strong> – rast P zníži reálnu hodnotu úspor → klesá C</li>
+      <li><strong>Efekt úrokovej sadzby (Keynes)</strong> – rast P zvýši dopyt po peniazoch → vyšší r → klesá I</li>
+      <li><strong>Efekt čistého exportu (Mundell-Fleming)</strong> – rast P zdraží domáci export → klesá NX</li>
+    </ul>
+
+    <h3>Faktory posúvajúce krivku AD</h3>
+    <div class="card-grid">
+      <div class="card green">
+        <h4>Posun AD doprava (+)</h4>
+        <p>Rast C (dôvera, bohatstvo), rast I (nižší r), rast G, rast exportu, expanzívna fiškálna/menová politika.</p>
+      </div>
+      <div class="card accent">
+        <h4>Posun AD doľava (−)</h4>
+        <p>Pokles dôvery, zvýšenie daní, zníženie G, rast úrokových sadzieb, pokles exportu.</p>
+      </div>
+    </div>
+
+    <h3>Agregátna ponuka (AS)</h3>
+    <div class="card-grid">
+      <div class="card gold">
+        <h4>Krátkodobá AS (SRAS)</h4>
+        <p>Kladný sklon – pri raste P firmy produkujú viac (mzdy sú dočasne fixné = „lepkavé").</p>
+      </div>
+      <div class="card">
+        <h4>Dlhodobá AS (LRAS)</h4>
+        <p>Vertikálna krivka pri potenciálnom výstupe Y*. V dlhom období sú mzdy a ceny flexibilné.</p>
+      </div>
+    </div>
+
+    <h3>Faktory posúvajúce SRAS</h3>
+    <ul class="key-list">
+      <li><strong>Mzdové náklady</strong> – rast miezd posúva SRAS doľava (stagflácia)</li>
+      <li><strong>Ceny vstupov</strong> – ropný šok → SRAS doľava</li>
+      <li><strong>Technológia</strong> – produktivitný rast → SRAS doprava</li>
+      <li><strong>Očakávania firiem</strong> – pesimizmus posúva SRAS doľava</li>
+    </ul>
+
+    <h3>Rovnováha AD–AS a makroekonomické scenáre</h3>
+    <table class="data-table">
+      <tr><th>Situácia</th><th>Y vs. Y*</th><th>Dôsledok</th><th>Politická reakcia</th></tr>
+      <tr><td>Rovnováha v potenciáli</td><td>Y = Y*</td><td>Plná zamestnanosť, stabilné P</td><td>Žiadna</td></tr>
+      <tr><td>Recesná medzera</td><td>Y &lt; Y*</td><td>Nezamestnanosť, tlak na pokles miezd</td><td>Expanzívna AD pol.</td></tr>
+      <tr><td>Inflačná medzera</td><td>Y &gt; Y*</td><td>Inflácia, prehrievanie</td><td>Reštriktívna AD pol.</td></tr>
+    </table>
+
+    <div class="formula">
+      <span class="label">Recesná a inflačná medzera</span>
+      Recesná medzera = Y* − Y   (Y* > Y)
+      Inflačná medzera = Y − Y*  (Y > Y*)
+    </div>
+
+    <h3>AD–AS graf rovnováhy</h3>
+    <div class="graph-wrap"><canvas id="g-adas" class="tall"></canvas><div class="graph-caption">Graf: AD–AS model — krivka AD (záporný sklon), SRAS (kladný sklon), LRAS (vertikálna pri Y*); E = krátkodobá rovnováha</div></div>
+
+    <h3>Posun AD: expanzívna politika</h3>
+    <div class="graph-wrap"><canvas id="g-adas-shift"></canvas><div class="graph-caption">Graf: Posun AD₁→AD₂ (↑G alebo ↓T alebo ↑Ms) → nová rovnováha E₂ s vyšším Y a vyšším P; inflačná medzera ak Y &gt; Y*</div></div>
+
+    <h3>Stagflácia</h3>
+    <div class="definition">
+      <span class="term">Stagflácia</span>
+      <p>Súčasný výskyt inflácie a recesie (poklesu Y). Spôsobená negatívnym ponukovým šokom (posun SRAS doľava). Typický príklad: ropné krízy 70. rokov. Ťažko zvládnuteľná tradičnou makroekonomikou.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ SECTION 5 ═══ -->
+  <div class="section" id="sec5">
+    <div class="section-hero">
+      <h2>Makroekonomická rovnováha</h2>
+      <p class="subtitle">Keynesiánsky kríž, model IS–LM, rovnovážny výstup</p>
+    </div>
+
+    <h3>Keynesiánsky kríž</h3>
+    <div class="definition">
+      <span class="term">Keynesiánsky kríž</span>
+      <p>Grafický model, kde plánované výdavky (PE) sú funkciou výstupu Y. Rovnováha nastáva, keď PE = Y (skutočná produkcia = plánované výdavky). Osi: Y (výstup) na x-osi, PE na y-osi.</p>
+    </div>
+
+    <div class="formula">
+      <span class="label">Plánované výdavky (PE)</span>
+      PE = C + I_plan + G
+      C = C₀ + MPC · (Y − T)
+      PE = C₀ + MPC·(Y−T) + I + G
+      <br><br>
+      <span class="label">Podmienka rovnováhy</span>
+      Y = PE    →    Y* = (C₀ − MPC·T + I + G) / (1 − MPC)
+    </div>
+
+    <div class="graph-wrap"><canvas id="g-kriz"></canvas><div class="graph-caption">Graf: Keynesiánsky kríž — priesečník PE = C₀+MPC·Y a 45° čiary (PE=Y) určuje rovnovážny výstup Y*; MPC = sklon PE krivky</div></div>
+
+    <h3>Investičná-sporová rovnováha</h3>
+    <div class="formula">
+      <span class="label">Rovnováha na trhu tovarov (uzavretá ekon.)</span>
+      I = S + (T − G)
+      Súkromné investície = Súkromné úspory + Verejné úspory
+      <br>
+      <span class="label">Otvorená ekonomika</span>
+      I = S + (T − G) + (M − X)    [národné úspory = I + čistý odliv kapitálu]
+    </div>
+
+    <h3>Model IS–LM (základy)</h3>
+    <div class="card-grid">
+      <div class="card gold">
+        <h4>Krivka IS</h4>
+        <p>Kombinácie (Y, r), pri ktorých je trh tovarov v rovnováhe (I = S). Záporný sklon: vyššie r → nižšie I → nižšie Y.</p>
+      </div>
+      <div class="card accent">
+        <h4>Krivka LM</h4>
+        <p>Kombinácie (Y, r), pri ktorých je trh peňazí v rovnováhe (Md = Ms). Kladný sklon: vyšší Y → vyšší Md → vyšší r.</p>
+      </div>
+    </div>
+
+    <div class="formula">
+      <span class="label">IS–LM rovnováha</span>
+      Priesečník IS a LM určuje rovnovážne Y* a r*
+      <br>IS posun doprava: expanzívna fiškálna politika (+G alebo −T)
+      <br>LM posun doprava: expanzívna menová politika (+Ms)
+    </div>
+
+    <div class="graph-wrap"><canvas id="g-islm"></canvas><div class="graph-caption">Graf: IS–LM model — IS (trh tovarov, záporný sklon), LM (trh peňazí, kladný sklon); priesečník = (Y*, r*) makroekonomická rovnováha</div></div>
+
+    <h3>Vytesňovací efekt (Crowding Out)</h3>
+    <div class="definition">
+      <span class="term">Vytesňovací efekt</span>
+      <p>Rast vládnych výdavkov financovaný dlhom zvyšuje dopyt po peniazoch → rastú úrokové sadzby → klesajú súkromné investície. Vládne výdavky čiastočne „vytesňujú" súkromné investície. Efekt závisí od sklonu LM (pri pasci likvidity = nulový).</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ SECTION 6 ═══ -->
+  <div class="section" id="sec6">
+    <div class="section-hero">
+      <h2>Inflácia</h2>
+      <p class="subtitle">Meranie, typy, príčiny, dôsledky a Phillipsova krivka</p>
+    </div>
+
+    <div class="definition">
+      <span class="term">Inflácia</span>
+      <p>Všeobecný a trvalý rast cenovej hladiny v ekonomike, čo vedie k poklesu kúpnej sily peňazí. Meraná mierou inflácie (π).</p>
+    </div>
+
+    <h3>Meranie inflácie</h3>
+    <div class="formula">
+      <span class="label">Index spotrebiteľských cien (CPI / ISC)</span>
+      CPI = (Náklady nákupu koša v bežnom roku / Náklady koša v základnom roku) × 100
+      <br><br>
+      <span class="label">Miera inflácie</span>
+      π = (CPI_t − CPI_{t−1}) / CPI_{t−1} × 100 %
+      <br><br>
+      <span class="label">Reálna úroková sadzba (Fisherova rovnica)</span>
+      r = i − π    (r = reálna, i = nominálna, π = inflácia)
+      <br>Presnejšie: (1 + r) = (1 + i) / (1 + π)
+    </div>
+
+    <h3>Druhy inflácie podľa príčiny</h3>
+    <div class="card-grid">
+      <div class="card gold">
+        <h4>Dopytová inflácia (Demand-pull)</h4>
+        <p>AD rastie rýchlejšie ako AS → „príliš veľa peňazí naháňa príliš málo tovarov". Typická pre expanzívnu fázu cyklu.</p>
+      </div>
+      <div class="card accent">
+        <h4>Nákladová inflácia (Cost-push)</h4>
+        <p>Rast výrobných nákladov (mzdy, energie) posúva SRAS doľava → rast P + pokles Y (stagflácia).</p>
+      </div>
+      <div class="card green">
+        <h4>Štrukturálna inflácia</h4>
+        <p>Rigidity trhu (monopoly, odbory) spôsobujú rast cien bez nadmerného dopytu.</p>
+      </div>
+      <div class="card">
+        <h4>Inertná inflácia</h4>
+        <p>Sebanapĺňajúce sa inflačné očakávania; inflačná setrvačnosť zabudovaná do mzdových a cenových zmlúv.</p>
+      </div>
+    </div>
+
+    <h3>Druhy inflácie podľa intenzity</h3>
+    <table class="data-table">
+      <tr><th>Typ</th><th>Miera inflácie</th><th>Charakteristika</th></tr>
+      <tr><td>Mierna (plazivá)</td><td>&lt; 5 % / rok</td><td>Kontrolovateľná; relatívne neškodná</td></tr>
+      <tr><td>Cválajúca</td><td>5 – 50 % / rok</td><td>Narušuje úspory, zmluvy, plánovanie</td></tr>
+      <tr><td>Hyperinflácia</td><td>&gt; 50 % / mesiac</td><td>Peňažný systém sa rozpadá (Weimar 1923, Zimbabwe 2008)</td></div></tr>
+      <tr><td>Deflácia</td><td>&lt; 0 %</td><td>Pokles cien → odkladanie spotreby → deflačná špirála</td></tr>
+    </table>
+
+    <h3>Phillipsova krivka</h3>
+    <div class="definition">
+      <span class="term">Phillipsova krivka</span>
+      <p>Empiricky objavená negatívna závislosť medzi mierou inflácie a mierou nezamestnanosti (A.W. Phillips, 1958). V 70. rokoch stagflácia túto závislosť spochybnila.</p>
+    </div>
+    <div class="formula">
+      <span class="label">Krátkodobá Phillipsova krivka (SRPC)</span>
+      π = π_e − α · (U − U*)
+      <br>π = skutočná inflácia,  π_e = očakávaná inflácia
+      <br>U = skutočná nezamestnanosť,  U* = prirodzená miera nezamestnanosti
+      <br>α = sklon krivky (citlivosť inflácie na nezamestnanosť)
+    </div>
+    <p style="font-size:.88rem;color:var(--text2);margin-top:8px;line-height:1.7">Dlhodobá Phillipsova krivka je <strong>vertikálna</strong> pri U* (NAIRU): v dlhom období neexistuje kompromis medzi infláciou a nezamestnanosťou.</p>
+
+    <div class="graph-wrap"><canvas id="g-phillips"></canvas><div class="graph-caption">Graf: Phillipsova krivka — SRPC₁ (záporný sklon: nízka U = vyššia π), LRPC (vertikálna pri NAIRU = U*); v dlhom období nie je kompromis</div></div>
+
+    <h3>Dôsledky inflácie</h3>
+    <ul class="key-list">
+      <li><strong>Redistribúcia bohatstva</strong> – dlžníci profitujú, veritelia strácajú (v neočakávanej inflácii)</li>
+      <li><strong>Náklady opotrebenia podrážok</strong> – časté výbery z banky</li>
+      <li><strong>Náklady jedálnych lístkov</strong> – časté preceňovanie tovarov</li>
+      <li><strong>Neistota a distorzia investičných rozhodnutí</strong></li>
+      <li><strong>Bracket creep</strong> – inflácia posúva daňovníkov do vyšších daňových pásiem</li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════════════ SECTION 7 ═══ -->
+  <div class="section" id="sec7">
+    <div class="section-hero">
+      <h2>Trh práce a nezamestnanosť</h2>
+      <p class="subtitle">Druhy nezamestnanosti, meranie, NAIRU, Okúnov zákon</p>
+    </div>
+
+    <div class="definition">
+      <span class="term">Nezamestnanosť</span>
+      <p>Stav, keď osoba v produktívnom veku (15–64 rokov) nemá prácu, aktívne si ju hľadá a je ochotná ihneď nastúpiť. Meria sa mierou nezamestnanosti (u).</p>
+    </div>
+
+    <div class="formula">
+      <span class="label">Miera nezamestnanosti</span>
+      u = (Počet nezamestnaných / Pracovná sila) × 100 %
+      <br>Pracovná sila = Zamestnaní + Nezamestnaní (nie sú v nej neaktívni)
+      <br><br>
+      <span class="label">Miera ekonomickej aktivity</span>
+      Miera aktivity = (Pracovná sila / Obyvateľstvo 15−64) × 100 %
+    </div>
+
+    <h3>Druhy nezamestnanosti</h3>
+    <table class="data-table">
+      <tr><th>Typ</th><th>Príčina</th><th>Trvanie</th><th>Liečba</th></tr>
+      <tr><td><strong>Frikčná</strong></td><td>Prechod medzi zamestnaniami, hľadanie lepšej práce</td><td>Krátka</td><td>Info o trhu práce</td></tr>
+      <tr><td><strong>Štrukturálna</strong></td><td>Nesúlad medzi zručnosťami a dopytom (technologické zmeny)</td><td>Dlhá</td><td>Rekvalifikácia</td></tr>
+      <tr><td><strong>Cyklická</strong></td><td>Pokles AD v recesii</td><td>Stredná</td><td>Expanzívna pol.</td></tr>
+      <tr><td><strong>Sezónna</strong></td><td>Sezónne výkyvy (poľnohospodárstvo, cestovný ruch)</td><td>Krátka</td><td>—</td></tr>
+      <tr><td><strong>Skrytá</strong></td><td>Podzamestnanosť; odradzení pracovníci</td><td>Variabilná</td><td>—</td></tr>
+    </table>
+
+    <h3>Prirodzená miera nezamestnanosti (NAIRU)</h3>
+    <div class="definition">
+      <span class="term">NAIRU – Non-Accelerating Inflation Rate of Unemployment</span>
+      <p>Miera nezamestnanosti, pri ktorej inflácia nie je ani rastúca, ani klesajúca. Zahŕňa frikčnú + štrukturálnu nezamestnanosť. V SR je historicky 5–8 %.</p>
+    </div>
+    <div class="formula">
+      <span class="label">Okúnov zákon</span>
+      ΔU = −β · (ΔY/Y − g*)
+      <br>β ≈ 0,5  (empirická konštanta)
+      <br>g* = potenciálny rast HDP
+      <br>Ak reálny rast prekoná potenciálny o 2 p.b. → U klesne ≈ o 1 p.b.
+    </div>
+
+    <h3>Trh práce – dopyt a ponuka</h3>
+    <div class="card-grid">
+      <div class="card gold">
+        <h4>Dopyt po práci (firmy)</h4>
+        <p>Závisí od: mzdovej sadzby (−), ceny výstupu (+), produktivity práce (+), kapitálovej vybavenosti (+).</p>
+      </div>
+      <div class="card">
+        <h4>Ponuka práce (domácnosti)</h4>
+        <p>Závisí od: mzdovej sadzby (+/−), preferencií voľný čas/práca, daní, demografiky.</p>
+      </div>
+    </div>
+
+    <div class="graph-wrap"><canvas id="g-trh-prace"></canvas><div class="graph-caption">Graf: Trh práce — Ld (dopyt, záporný sklon), Ls (ponuka, kladný sklon); W* = rovnovážna mzda; min. mzda nad W* vytvára nezamestnanosť</div></div>
+
+    <h3>Nástroje politiky zamestnanosti</h3>
+    <ul class="key-list">
+      <li><strong>Aktívna politika trhu práce (APTP)</strong> – rekvalifikácia, poradenstvo, dotované miesta</li>
+      <li><strong>Pasívna politika</strong> – dávky v nezamestnanosti (automatický stabilizátor)</li>
+      <li><strong>Minimálna mzda</strong> – zvyšuje príjem zamestnaných, ale môže zvýšiť nezamestnanosť (podľa klasickej teórie)</li>
+      <li><strong>Flexicurity</strong> – dánsky model: ľahké prepúšťanie + silné sociálne sito + aktívna rekvalifikácia</li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════════════ SECTION 8 ═══ -->
+  <div class="section" id="sec8">
+    <div class="section-hero">
+      <h2>Hospodárska politika</h2>
+      <p class="subtitle">Fiškálna politika, menová politika, štátny dlh a ich nástroje</p>
+    </div>
+
+    <h3>A. Fiškálna politika</h3>
+    <div class="definition">
+      <span class="term">Fiškálna politika</span>
+      <p>Vládna politika využívajúca zmeny v štátnych výdavkoch (G) a daniach (T) na ovplyvnenie agregátneho dopytu, výstupu a zamestnanosti.</p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card green">
+        <h4>Expanzívna fiškálna politika</h4>
+        <p>↑G alebo ↓T → posun AD doprava → rast Y, ale možný rast deficitu a inflácie. Vhodná v recesii.</p>
+      </div>
+      <div class="card accent">
+        <h4>Reštriktívna fiškálna politika</h4>
+        <p>↓G alebo ↑T → posun AD doľava → ochladenie ekonomiky, zníženie deficitu. Vhodná pri prehrievaní.</p>
+      </div>
+    </div>
+
+    <div class="formula">
+      <span class="label">Štátny rozpočet</span>
+      Saldo = T − G
+      Deficit: T &lt; G   →   Prebytok: T &gt; G
+      <br><br>
+      <span class="label">Štátny dlh</span>
+      Dlh_t = Dlh_{t-1} + Deficit_t
+      (Dlh je kumulatívna suma deficitov mínus prebytkové salda)
+    </div>
+
+    <div class="graph-wrap"><canvas id="g-fiskalna"></canvas><div class="graph-caption">Graf: Fiškálna politika — expanzívna (↑G/↓T) posúva AD doprava → ↑Y a ↑P; reštriktívna posúva AD doľava → ↓Y a ↓P</div></div>
+
+    <h3>Druhy fiškálnej politiky</h3>
+    <table class="data-table">
+      <tr><th>Typ</th><th>Charakter</th><th>Príklad</th></tr>
+      <tr><td>Diskrétna (zámerná)</td><td>Aktívne rozhodnutie parlamentu</td><td>Zvýšenie G na infraštruktúru</td></tr>
+      <tr><td>Automatická</td><td>Bez zákonodarného aktu</td><td>Poistenie v nezamestnanosti</td></tr>
+    </table>
+
+    <h3>B. Menová politika</h3>
+    <div class="definition">
+      <span class="term">Menová (monetárna) politika</span>
+      <p>Politika centrálnej banky zameraná na riadenie peňažnej zásoby a úrokových sadzieb s cieľom udržiavať cenovú stabilitu a podporovať ekonomický rast.</p>
+    </div>
+
+    <h3>Nástroje menovej politiky</h3>
+    <table class="data-table">
+      <tr><th>Nástroj</th><th>Mechanizmus</th><th>Expanzívne</th></tr>
+      <tr><td><strong>Operácie na voľnom trhu</strong></td><td>Nákup/predaj štátnych cenných papierov</td><td>Nákup CP → ↑Ms</td></tr>
+      <tr><td><strong>Diskontná (repo) sadzba</strong></td><td>Úroková sadzba na úvery CB bankám</td><td>↓ repo → ↑úvery → ↑Ms</td></tr>
+      <tr><td><strong>Povinné min. rezervy (PMR)</strong></td><td>% vkladov, ktoré banky musia držať</td><td>↓ PMR → ↑multiplikátor</td></tr>
+      <tr><td><strong>Kvantitatívne uvoľňovanie (QE)</strong></td><td>Nákup dlhopisov a aktív</td><td>Rozšírenie súvahy CB</td></tr>
+    </table>
+
+    <div class="formula">
+      <span class="label">Peňažný multiplikátor</span>
+      m = 1 / r_r    (r_r = miera povinných rezerv)
+      <br>Ms = m × MB    (MB = menová báza / peniaze centrálnej banky)
+      <br><br>
+      <span class="label">Kvantitatívna teória peňazí (Fisher)</span>
+      M · V = P · Y
+      <br>M = peňažná zásoba,  V = rýchlosť obehu peňazí
+      <br>P = cenová hladina,  Y = reálny output
+    </div>
+
+    <div class="graph-wrap"><canvas id="g-menova"></canvas><div class="graph-caption">Graf: Trh peňazí — Ms (vertikálna, CB ju kontroluje), Md (záporný sklon); ↑Ms posúva Ms doprava → ↓r; expanzívna menová politika</div></div>
+
+    <h3>ECB a eurozóna</h3>
+    <div class="definition">
+      <span class="term">Európska centrálna banka (ECB)</span>
+      <p>Centrálna banka eurozóny (vrátane Slovenska od 2009). Primárny cieľ: cenová stabilita (inflácia ≈ 2 % v strednodobom horizonte). Nástroje: hlavná refinančná operácia, vkladová facilita, QE.</p>
+    </div>
+
+    <h3>Koordinácia menových a fiškálnych politík</h3>
+    <ul class="key-list">
+      <li>V eurozóne: menová politika je európska (ECB), fiškálna ostáva národná</li>
+      <li>Policy mix: expanzívna menová + reštriktívna fiškálna → nízke r, zníženie dlhu</li>
+      <li>Maastrichtské kritériá: deficit &lt; 3 % HDP, dlh &lt; 60 % HDP</li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════════════ SECTION 9 ═══ -->
+  <div class="section" id="sec9">
+    <div class="section-hero">
+      <h2>Medzinárodný obchod a globalizácia</h2>
+      <p class="subtitle">Teórie obchodu, platobná bilancia, menový kurz, EÚ integrácia</p>
+    </div>
+
+    <h3>Teórie medzinárodného obchodu</h3>
+    <div class="definition">
+      <span class="term">Absolútna výhoda (Adam Smith)</span>
+      <p>Krajina má absolútnu výhodu, ak dokáže vyrobiť tovar s nižšími nákladmi (menej vstupov) ako iná krajina.</p>
+    </div>
+    <div class="definition">
+      <span class="term">Komparatívna výhoda (David Ricardo)</span>
+      <p>Krajina má komparatívnu výhodu pri výrobe tovaru, pri ktorom sú jej alternatívne náklady (opportunity costs) nižšie. Základ pre obchodnú špecializáciu aj keď jedna krajina nemá absolútnu výhodu v ničom.</p>
+    </div>
+
+    <div class="formula">
+      <span class="label">Podmienky výhodného obchodu</span>
+      Krajina A sa špecializuje na tovar X, ak:
+      (X/Y)_A  &lt;  (X/Y)_B    [oportunity cost X v A je nižšia ako v B]
+    </div>
+
+    <h3>Platobná bilancia</h3>
+    <table class="data-table">
+      <tr><th>Účet</th><th>Obsah</th><th>Príklady</th></tr>
+      <tr><td><strong>Bežný účet (CA)</strong></td><td>Obchodná bilancia + transfery + príjmy</td><td>Vývoz/dovoz tovarov a služieb</td></tr>
+      <tr><td><strong>Kapitálový účet</strong></td><td>Prevody kapitálových nárokov</td><td>Odpustenie dlhu, EU fondy</td></tr>
+      <tr><td><strong>Finančný účet</strong></td><td>Priame, portfóliové, ostatné investície</td><td>FDI, nákup akcií v zahraničí</td></tr>
+      <tr><td><strong>Devízové rezervy</strong></td><td>Zmena rezerv CB</td><td>—</td></tr>
+    </table>
+
+    <div class="formula">
+      <span class="label">Základná identita platobnej bilancie</span>
+      CA + FA + KA + ΔDevRes = 0
+      <br>(Platobná bilancia je vždy účtovne nulová)
+      <br><br>
+      <span class="label">Čistý export a bežný účet</span>
+      CA ≈ NX = X − M    (zjednodušene)
+      <br>CA deficit: M > X   →   krajina sa zadlžuje v zahraničí
+    </div>
+
+    <h3>Menový kurz</h3>
+    <div class="card-grid">
+      <div class="card gold">
+        <h4>Nominálny kurz</h4>
+        <p>Cena domácej meny vyjadrená v cudzej mene (napr. 1 € = 1,08 USD).</p>
+      </div>
+      <div class="card">
+        <h4>Reálny kurz</h4>
+        <p>Nominálny kurz korigovaný o cenové hladiny. Meria konkurencieschopnosť exportu.</p>
+      </div>
+    </div>
+
+    <div class="formula">
+      <span class="label">Reálny menový kurz</span>
+      RER = e · (P* / P)
+      <br>e = nominálny kurz (domáca/cudzia mena)
+      <br>P = domáca cenová hladina,  P* = zahraničná cenová hladina
+      <br><br>
+      <span class="label">Teória parity kúpnej sily (PPP)</span>
+      e = P / P*    (dlhodobý trend menového kurzu)
+    </div>
+
+    <h3>Systémy menových kurzov</h3>
+    <ul class="key-list">
+      <li><strong>Fixný kurz</strong> – CB udržiava stabilný kurz intervenciami (napr. Bretton Woods systém 1944–1971)</li>
+      <li><strong>Pohyblivý (floating) kurz</strong> – trhové sily určujú kurz; väčšina vyspelých krajín</li>
+      <li><strong>Riadený floating</strong> – CB občas intervenuje; kompromis</li>
+      <li><strong>Menová únia (euro)</strong> – spoločná mena eliminuje kursové riziko, ale aj kurzovú politiku</li>
+    </ul>
+
+    <div class="graph-wrap"><canvas id="g-kurz"></canvas><div class="graph-caption">Graf: Trh meny — D (dopyt po €, záporný sklon), S (ponuka €, kladný sklon); e* = rovnovážny kurz; ↑export posúva D doprava → zhodnotenie kurzu</div></div>
+
+    <h3>Globalizácia – prínosy a riziká</h3>
+    <div class="card-grid">
+      <div class="card green">
+        <h4>Prínosy globalizácie</h4>
+        <p>Efektívna alokácia zdrojov, vyššia konkurencia, technologický transfer, rast životnej úrovne, znižovanie chudoby.</p>
+      </div>
+      <div class="card accent">
+        <h4>Riziká globalizácie</h4>
+        <p>Rast nerovnosti, nestabilita finančných trhov, šírenie kríz, strata kultúrnej identity, závislosť od dodávateľských reťazcov.</p>
+      </div>
+    </div>
+
+    <h3>Európska ekonomická integrácia</h3>
+    <table class="data-table">
+      <tr><th>Stupeň integrácie</th><th>Charakteristika</th><th>Príklady</th></tr>
+      <tr><td>Pásmo voľného obchodu</td><td>Bez ciel medzi členmi</td><td>EFTA, NAFTA/USMCA</td></tr>
+      <tr><td>Colná únia</td><td>+ spoločný vonkajší tarifný sadzobník</td><td>EÚ (voči nečlenom)</td></tr>
+      <tr><td>Spoločný trh</td><td>+ voľný pohyb výrobných faktorov</td><td>EÚ vnútorný trh</td></tr>
+      <tr><td>Hospodárska únia</td><td>+ koordinácia hospodárskych politík</td><td>EÚ + eurozóna</td></tr>
+      <tr><td>Politická únia</td><td>+ spoločná vláda a inštitúcie</td><td>(neúplné v EÚ)</td></tr>
+    </table>
+  </div>
+
+  <!-- ═══════════════════════════════════════ QUIZ ═══ -->
+  <div id="quiz-section">
+    <div class="section-hero">
+      <h2>Opakovanie – Kartičky</h2>
+      <p class="subtitle">Kliknite na kartičku pre zobrazenie odpovede · <span id="fcTotal">0</span> otázok</p>
+    </div>
+    <div class="quiz-counter" id="quizCounter">Otázka 1 / 30</div>
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="flashcard-inner">
+        <div class="fc-front">
+          <h3 id="fcQuestion">Načítavanie…</h3>
+          <p>Kliknite pre zobrazenie odpovede</p>
+        </div>
+        <div class="fc-back">
+          <span class="answer-label">ODPOVEĎ</span>
+          <p id="fcAnswer"></p>
+        </div>
+      </div>
+    </div>
+    <div class="quiz-controls">
+      <button class="btn btn-secondary" onclick="prevCard()">← Predchádzajúca</button>
+      <button class="btn btn-primary" onclick="nextCard()">Ďalšia →</button>
+    </div>
+    <div style="margin-top:32px">
+      <div class="topic-progress" id="topicProgress"></div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('nav a');
+const titles = [
+  'Základy makroekonómie','Meranie výkonnosti – HDP',
+  'Spotreba, úspory, investície','Hospodársky cyklus',
+  'Agregátny dopyt a ponuka','Makroekonomická rovnováha',
+  'Inflácia','Trh práce & nezamestnanosť',
+  'Hospodárska politika','Medzinárodný obchod a globalizácia'
+];
+
+function show(i){
+  sections.forEach(s=>s.classList.remove('active'));
+  document.getElementById('quiz-section').classList.remove('active');
+  document.getElementById('sec'+i).classList.add('active');
+  navLinks.forEach(l=>l.classList.remove('active'));
+  navLinks[i].classList.add('active');
+  document.getElementById('topBarTitle').textContent=titles[i];
+  document.getElementById('progressPill').textContent=(i+1)+' / 10';
+  window.scrollTo(0,0);
+  drawSection(i);
+  return false;
+}
+
+function showQuiz(){
+  sections.forEach(s=>s.classList.remove('active'));
+  document.getElementById('quiz-section').classList.add('active');
+  navLinks.forEach(l=>l.classList.remove('active'));
+  navLinks[10].classList.add('active');
+  document.getElementById('topBarTitle').textContent='Kartičky & Kvíz';
+  document.getElementById('progressPill').textContent='✦';
+  renderProgress();
+  loadCard();
+  window.scrollTo(0,0);
+  return false;
+}
+
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// FLASHCARDS DATA
+const cards = [
+  {q:'Čo meria HDP?', a:'Hrubý domáci produkt meria celkovú peňažnú hodnotu všetkých finálnych statkov a služieb vyprodukovaných na území krajiny za určité obdobie (zvyčajne rok).'},
+  {q:'Aký je rozdiel medzi HDP a HNP?', a:'HDP meria produkciu na území krajiny (územný princíp). HNP meria produkciu rezidentov krajiny bez ohľadu na miesto produkcie (národnostný princíp). HNP = HDP + čistý faktorový príjem zo zahraničia.'},
+  {q:'Vymenujte tri metódy výpočtu HDP.', a:'1. Výdavková metóda: HDP = C + I + G + NX\n2. Dôchodková metóda: súčet miezd, ziskov, rent a úrokov\n3. Produkčná metóda: súčet pridaných hodnôt všetkých odvetví'},
+  {q:'Čo je nominálny vs. reálny HDP?', a:'Nominálny HDP je vypočítaný v bežných cenách sledovaného roku. Reálny HDP je korigovaný o infláciu (počítaný v cenách základného roku) – vyjadruje skutočnú zmenu objemu produkcie.'},
+  {q:'Ako sa vypočíta HDP deflátor?', a:'HDP deflátor = (Nominálny HDP / Reálny HDP) × 100. Meria zmenu cenovej hladiny všetkej domácej produkcie (na rozdiel od CPI, ktorý meria iba spotrebný kôš).'},
+  {q:'Čo je MPC a MPS?', a:'MPC (medzný sklon k spotrebe) = ΔC/ΔYd – o koľko rastie spotreba pri raste dôchodku o 1 €. MPS (medzný sklon k úsporám) = ΔS/ΔYd. Platí: MPC + MPS = 1.'},
+  {q:'Čo je multiplikátor výdavkov?', a:'Multiplikátor k = 1/(1−MPC) = 1/MPS. Hovorí, o koľkonásobne vzrastie HDP pri raste autonómnych výdavkov o 1 €. Napr. MPC = 0,8 → k = 5.'},
+  {q:'Čo je paradox šetrnosti?', a:'Ak všetky domácnosti zvýšia úspory, klesá celková spotreba → klesá AD → klesá Y → v konečnom dôsledku klesajú aj skutočné úspory. Čo je racionálne pre jednotlivca, môže byť iracionálne pre ekonomiku.'},
+  {q:'Vymenujte štyri fázy hospodárskeho cyklu.', a:'1. Expanzia (obnova) – rastúci HDP, klesajúca nezamestnanosť\n2. Vrchol (peak) – maximum cyklu\n3. Recesia – pokles HDP ≥ 2 štvrťroky\n4. Dno (trough) – minimum cyklu, začiatok obnovy'},
+  {q:'Čo sú automatické stabilizátory?', a:'Fiškálne mechanizmy, ktoré automaticky (bez zákonodarného aktu) tlmia hospodárske výkyvy. Príklady: progresívna daň z príjmu, poistenie v nezamestnanosti, sociálne dávky. V recesii zvyšujú AD, v expanzii ho tlmia.'},
+  {q:'Prečo má krivka AD záporný sklon?', a:'Tri efekty: 1) Efekt reálneho bohatstva – rast P znižuje reálnu hodnotu úspor → klesá C. 2) Efekt úrokovej sadzby – rast P zvyšuje r → klesá I. 3) Efekt čistého exportu – rast P zdražuje export → klesá NX.'},
+  {q:'Čo je krátkodobá vs. dlhodobá AS?', a:'SRAS (krátkodobá AS) má kladný sklon – mzdy sú dočasne fixné, firmy reagujú na vyššiu P zvýšením produkcie. LRAS (dlhodobá AS) je vertikálna pri potenciálnom output Y* – mzdy sú flexibilné, ekonomika je v plnej zamestnanosti.'},
+  {q:'Čo je inflačná a recesná medzera?', a:'Recesná medzera: Y < Y* (skutočný output je pod potenciálom) → cyklická nezamestnanosť. Inflačná medzera: Y > Y* (ekonomika prehrievaná) → inflačné tlaky. Obe sú odchylky od dlhodobej rovnováhy.'},
+  {q:'Čo je stagflácia?', a:'Súčasný výskyt inflácie a recesie (poklesu Y). Spôsobená negatívnym ponukovým šokom (SRAS sa posúva doľava). Typický príklad: ropné krízy v 70. rokoch 20. storočia.'},
+  {q:'Definujte infláciu a ako sa meria.', a:'Inflácia je všeobecný a trvalý rast cenovej hladiny vedúci k poklesu kúpnej sily peňazí. Meria sa mierou inflácie π = (CPI_t − CPI_{t-1})/CPI_{t-1} × 100%. CPI je index spotrebiteľských cien.'},
+  {q:'Aké sú tri typy inflácie podľa príčiny?', a:'1. Dopytová inflácia (demand-pull) – AD rastie rýchlejšie ako AS. 2. Nákladová inflácia (cost-push) – rast výrobných nákladov posúva SRAS doľava. 3. Inertná inflácia – sebanapĺňajúce sa inflačné očakávania.'},
+  {q:'Čo hovorí Phillipsova krivka?', a:'Empirická závislosť medzi infláciou a nezamestnanosťou: π = π_e − α·(U − U*). V krátkom období existuje kompromis: nižšia nezamestnanosť = vyššia inflácia. V dlhom období je krivka vertikálna pri NAIRU – žiadny kompromis.'},
+  {q:'Čo je Fisherova rovnica?', a:'Fisherova rovnica: r = i − π (zjednodušene). Reálna úroková sadzba = nominálna úroková sadzba − miera inflácie. Presnejšie: (1+r) = (1+i)/(1+π). Kľúčová pre pochopenie reálneho výnosu z investícií.'},
+  {q:'Definujte tri druhy nezamestnanosti.', a:'Frikčná: prechodná pri hľadaní práce. Štrukturálna: nesúlad medzi zručnosťami a dopytom (technologické zmeny). Cyklická: pokles AD v recesii → nadbytok pracovníkov. NAIRU = frikčná + štrukturálna.'},
+  {q:'Čo je NAIRU?', a:'NAIRU = Non-Accelerating Inflation Rate of Unemployment. Miera nezamestnanosti, pri ktorej inflácia nie je ani rastúca, ani klesajúca. Rovná sa prirodzenej miere = frikčná + štrukturálna nezamestnanosť. V SR historicky 5–8 %.'},
+  {q:'Čo hovorí Okúnov zákon?', a:'Empirický zákon: ak reálny rast HDP prekoná potenciálny rast o 1 p.b., miera nezamestnanosti klesne ≈ o 0,5 p.b. Vzorec: ΔU ≈ −0,5 · (ΔY − ΔY*).'},
+  {q:'Aký je rozdiel medzi expanzívnou a reštriktívnou fiškálnou politikou?', a:'Expanzívna: ↑G alebo ↓T → AD rastie → vyšší Y a nižšia nezamestnanosť, ale rastie deficit. Vhodná v recesii. Reštriktívna: ↓G alebo ↑T → AD klesá → ochladenie inflácie, zníženie deficitu. Vhodná pri prehrievaní.'},
+  {q:'Vymenujte tri nástroje menovej politiky.', a:'1. Operácie na voľnom trhu – nákup/predaj štátnych CP (najpoužívanejší). 2. Diskontná (repo) sadzba – cena úverov od CB bankám. 3. Povinné minimálne rezervy (PMR) – % vkladov, ktoré banky nesmú požičiavať.'},
+  {q:'Čo je peňažný multiplikátor?', a:'m = 1/r_r (r_r = miera povinných rezerv). Ukazuje, koľkokrát sa rozmnožia peniaze v bankovom systéme. Ms = m × MB (menová báza). Napr. PMR = 10% → m = 10; vklad 1000 € vytvorí 10 000 € Ms.'},
+  {q:'Čo hovorí Kvantitatívna teória peňazí?', a:'Fisherova rovnica výmeny: M·V = P·Y. M = peňažná zásoba, V = rýchlosť obehu peňazí, P = cenová hladina, Y = reálny output. Monetaristi z nej odvodzujú: ak V a Y sú stabilné, rast M spôsobuje infláciu.'},
+  {q:'Čo je komparatívna výhoda?', a:'Teória Davida Rica: krajina sa má špecializovať na produkciu, pri ktorej sú jej alternatívne náklady (opportunity costs) najnižšie – aj keby nemala absolútnu výhodu v ničom. Základ celkovej výhodnosti medzinárodného obchodu.'},
+  {q:'Z akých účtov sa skladá platobná bilancia?', a:'1. Bežný účet (CA) – obchodná bilancia, služby, príjmy, transfery. 2. Kapitálový účet – prevody kapitálových nárokov, EU fondy. 3. Finančný účet – priame investície (FDI), portfóliové investície. 4. Devízové rezervy. Súčet = 0.'},
+  {q:'Čo je reálny menový kurz?', a:'RER = e · (P*/P). Nominálny kurz korigovaný o cenové hladiny. Meria medzinárodnú cenovú konkurencieschopnosť krajiny. Zhodnotenie RER znižuje export, znehodnotenie ho podporuje.'},
+  {q:'Čo je vytesňovací efekt (crowding out)?', a:'Rast vládnych výdavkov (financovaný dlhom) zvyšuje dopyt po peniazoch → rastú úrokové sadzby → klesajú súkromné investície. Vládne výdavky „vytesňujú" súkromné I. Efekt je nulový pri pasci likvidity (Keynes).'},
+  {q:'Aké sú Maastrichtské konvergenčné kritériá?', a:'1. Inflačné: max. 1,5 p.b. nad priemerom 3 najstabilnejších. 2. Úrokové: max. 2 p.b. nad priemerom 3 najstabilnejších. 3. Kurzové: 2 roky v ERM II bez devalvácie. 4. Fiškálne: deficit < 3 % HDP, dlh < 60 % HDP.'},
+];
+
+let current = 0;
+let flipped = false;
+
+document.getElementById('fcTotal').textContent = cards.length;
+
+function loadCard(){
+  flipped = false;
+  const fc = document.getElementById('flashcard');
+  fc.classList.remove('flipped');
+  document.getElementById('fcQuestion').textContent = cards[current].q;
+  document.getElementById('fcAnswer').textContent = cards[current].a;
+  document.getElementById('quizCounter').textContent = 'Otázka '+(current+1)+' / '+cards.length;
+  renderProgress();
+}
+
+function flipCard(){
+  flipped = !flipped;
+  document.getElementById('flashcard').classList.toggle('flipped', flipped);
+}
+
+function nextCard(){
+  current = (current + 1) % cards.length;
+  loadCard();
+}
+
+function prevCard(){
+  current = (current - 1 + cards.length) % cards.length;
+  loadCard();
+}
+
+function renderProgress(){
+  const cont = document.getElementById('topicProgress');
+  cont.innerHTML = '';
+  for(let i=0;i<cards.length;i++){
+    const d=document.createElement('div');
+    d.className='tp-dot'+(i<=current?' done':'');
+    cont.appendChild(d);
+  }
+}
+
+function searchTopics(val){
+  const v = val.toLowerCase();
+  document.querySelectorAll('nav a').forEach(a=>{
+    const txt = a.textContent.toLowerCase();
+    a.style.display = (!v || txt.includes(v)) ? '' : 'none';
+  });
+}
+
+// ═══════════ CHART ENGINE ═══════════
+const CC = {
+  bg:'#0f1b2d', grid:'rgba(255,255,255,0.055)', axis:'#c9a84c', lbl:'#e8c66a', dim:'#5a6a8a',
+  ad:'#5ba3d9', as:'#5bc49a', lras:'#e07060', is:'#a06be8', lm:'#3ab8b0',
+  pc:'#d4c060', shift:'rgba(91,163,217,0.5)'
+};
+
+function initC(id){
+  const cv=document.getElementById(id);
+  if(!cv) return null;
+  const W=cv.offsetWidth||560, H=cv.offsetHeight||280;
+  cv.width=W; cv.height=H;
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle=CC.bg; ctx.fillRect(0,0,W,H);
+  return {ctx,W,H};
+}
+
+function mk(W,H,xR,yR,p={l:58,r:22,t:28,b:46}){
+  const pw=W-p.l-p.r, ph=H-p.t-p.b;
+  const ox=p.l, oy=H-p.b;
+  const self={
+    x:v=>ox+(v-xR[0])/(xR[1]-xR[0])*pw,
+    y:v=>oy-(v-yR[0])/(yR[1]-yR[0])*ph,
+    axes(ctx,xl,yl){
+      ctx.strokeStyle=CC.grid; ctx.lineWidth=1;
+      for(let i=1;i<5;i++){
+        const gx=ox+i*pw/5, gy=oy-i*ph/5;
+        ctx.beginPath();ctx.moveTo(gx,p.t);ctx.lineTo(gx,oy);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(ox,gy);ctx.lineTo(W-p.r,gy);ctx.stroke();
+      }
+      ctx.strokeStyle=CC.axis; ctx.lineWidth=1.8;
+      ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(W-p.r+10,oy);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ox,p.t-10);ctx.stroke();
+      ctx.fillStyle=CC.axis;
+      ctx.beginPath();ctx.moveTo(W-p.r+10,oy);ctx.lineTo(W-p.r+2,oy-6);ctx.lineTo(W-p.r+2,oy+6);ctx.fill();
+      ctx.beginPath();ctx.moveTo(ox,p.t-10);ctx.lineTo(ox-6,p.t-2);ctx.lineTo(ox+6,p.t-2);ctx.fill();
+      ctx.fillStyle=CC.lbl; ctx.font='bold 12px JetBrains Mono,monospace';
+      ctx.textAlign='center'; ctx.fillText(xl,ox+pw/2,H-6);
+      ctx.save();ctx.translate(14,H/2);ctx.rotate(-Math.PI/2);ctx.fillText(yl,0,0);ctx.restore();
+    },
+    line(ctx,pts,color,w=2.2,dash=[]){
+      ctx.strokeStyle=color;ctx.lineWidth=w;ctx.setLineDash(dash);
+      ctx.beginPath();pts.forEach((p,i)=>i===0?ctx.moveTo(self.x(p[0]),self.y(p[1])):ctx.lineTo(self.x(p[0]),self.y(p[1])));
+      ctx.stroke();ctx.setLineDash([]);
+    },
+    dot(ctx,vx,vy,color='#fff',r=5){
+      ctx.fillStyle=color;ctx.beginPath();ctx.arc(self.x(vx),self.y(vy),r,0,Math.PI*2);ctx.fill();
+    },
+    vdash(ctx,vx,color='rgba(255,255,255,.2)'){
+      ctx.strokeStyle=color;ctx.lineWidth=1.2;ctx.setLineDash([4,3]);
+      ctx.beginPath();ctx.moveTo(self.x(vx),p.t);ctx.lineTo(self.x(vx),oy);ctx.stroke();ctx.setLineDash([]);
+    },
+    hdash(ctx,vy,color='rgba(255,255,255,.2)'){
+      ctx.strokeStyle=color;ctx.lineWidth=1.2;ctx.setLineDash([4,3]);
+      ctx.beginPath();ctx.moveTo(ox,self.y(vy));ctx.lineTo(W-p.r,self.y(vy));ctx.stroke();ctx.setLineDash([]);
+    },
+    tag(ctx,txt,vx,vy,opts={}){
+      ctx.fillStyle=opts.c||CC.lbl;
+      ctx.font=(opts.b?'bold ':'')+((opts.s||11)+'px JetBrains Mono,monospace');
+      ctx.textAlign=opts.a||'left';
+      ctx.fillText(txt,self.x(vx)+(opts.dx||0),self.y(vy)+(opts.dy||0));
+    }
+  };
+  return self;
+}
+
+// ── Graph functions ──
+
+function gHDP(){
+  const g=initC('g-hdp');if(!g)return;
+  const {ctx,W,H}=g;
+  const years=['2020','2021','2022','2023'];
+  const nom=[90,100,118,132],real=[90,96,101,106];
+  const maxY=150,p={l:52,r:16,t:32,b:50};
+  const pw=W-p.l-p.r,ph=H-p.t-p.b;
+  const grpW=pw/years.length, bw=grpW*0.35, gap=grpW*0.05;
+  for(let v=0;v<=maxY;v+=30){
+    const y=H-p.b-(v/maxY)*ph;
+    ctx.strokeStyle=CC.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(W-p.r,y);ctx.stroke();
+    ctx.fillStyle='rgba(201,168,76,.45)';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText(v,p.l-4,y+4);
+  }
+  years.forEach((yr,i)=>{
+    const cx=p.l+i*grpW+grpW/2;
+    const nH=(nom[i]/maxY)*ph, rH=(real[i]/maxY)*ph;
+    ctx.fillStyle=CC.ad; ctx.fillRect(cx-bw-gap/2,H-p.b-nH,bw,nH);
+    ctx.fillStyle=CC.as; ctx.fillRect(cx+gap/2,H-p.b-rH,bw,rH);
+    ctx.fillStyle=CC.lbl;ctx.font='11px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText(yr,cx,H-p.b+16);
+  });
+  ctx.strokeStyle=CC.axis;ctx.lineWidth=1.8;
+  ctx.beginPath();ctx.moveTo(p.l,H-p.b);ctx.lineTo(W-p.r,H-p.b);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(p.l,p.t);ctx.lineTo(p.l,H-p.b);ctx.stroke();
+  ctx.fillStyle=CC.ad;ctx.fillRect(p.l,10,13,10);
+  ctx.fillStyle=CC.lbl;ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('Nominálny HDP',p.l+17,20);
+  ctx.fillStyle=CC.as;ctx.fillRect(p.l+145,10,13,10);
+  ctx.fillStyle=CC.lbl;ctx.fillText('Reálny HDP',p.l+162,20);
+  ctx.fillStyle=CC.dim;ctx.textAlign='right';ctx.fillText('index 2020=90',W-6,H-4);
+}
+
+function gSpotreba(){
+  const g=initC('g-spotreba');if(!g)return;
+  const {ctx,W,H}=g;
+  const c=mk(W,H,[0,10],[0,10]);
+  c.axes(ctx,'Yd (Disponibilný dôchodok)','C, S');
+  ctx.fillStyle='rgba(91,196,154,.06)';
+  ctx.beginPath();ctx.moveTo(c.x(0),c.y(0));ctx.lineTo(c.x(0),c.y(1.5));ctx.lineTo(c.x(10),c.y(9.5));ctx.lineTo(c.x(10),c.y(0));ctx.closePath();ctx.fill();
+  c.line(ctx,[[0,0],[10,10]],'rgba(201,168,76,.35)',1.4,[5,4]);
+  c.tag(ctx,'C = Yd (45°)',8,9.3,{a:'left',c:'rgba(201,168,76,.55)'});
+  c.line(ctx,[[0,1.5],[10,9.5]],CC.ad,2.4);
+  c.tag(ctx,'C = C₀ + MPC·Yd',4.8,6.5,{b:true,c:CC.ad});
+  c.dot(ctx,0,1.5,CC.lbl,4);
+  c.tag(ctx,'C₀',0.2,1.95,{c:CC.lbl});
+  const be=1.5/0.2;
+  c.dot(ctx,be,be,'#fff',5);
+  c.vdash(ctx,be);
+  c.tag(ctx,'Break-even',be+0.1,be+0.7,{c:'rgba(255,255,255,.5)',s:9.5});
+  ctx.strokeStyle='rgba(91,163,217,.4)';ctx.lineWidth=1;ctx.setLineDash([3,2]);
+  ctx.beginPath();ctx.moveTo(c.x(3),c.y(3.9));ctx.lineTo(c.x(5),c.y(3.9));ctx.lineTo(c.x(5),c.y(5.5));ctx.stroke();ctx.setLineDash([]);
+  c.tag(ctx,'ΔYd',3.8,3.55,{c:'rgba(91,163,217,.6)',a:'center',s:9.5});
+  c.tag(ctx,'ΔC',5.15,4.75,{c:'rgba(91,163,217,.6)',s:9.5});
+  c.tag(ctx,'úspory (S>0)',8.5,8,{c:'rgba(91,196,154,.55)',a:'center',s:9.5});
+  c.tag(ctx,'mínus-úspory',2.8,2.5,{c:'rgba(224,112,96,.55)',a:'center',s:9.5});
+}
+
+function gInvesticie(){
+  const g=initC('g-investicie');if(!g)return;
+  const {ctx,W,H}=g;
+  const c=mk(W,H,[0,10],[0,10]);
+  c.axes(ctx,'I (Investície)','r (Úroková sadzba %)');
+  c.line(ctx,[[0.5,9.5],[9.5,0.5]],CC.ad,2.4);
+  c.tag(ctx,'I = I₀ − b·r',5.8,3.2,{b:true,c:CC.ad});
+  c.dot(ctx,5,5,'#fff',5);
+  c.vdash(ctx,5);c.hdash(ctx,5);
+  c.tag(ctx,'r₁',0.4,5.3,{c:CC.lbl,a:'right'});
+  c.tag(ctx,'I₁',5,0.3,{c:CC.lbl,a:'center',dy:12});
+  c.dot(ctx,2.5,7.5,'rgba(224,112,96,.85)',4);
+  c.vdash(ctx,2.5,'rgba(224,112,96,.25)');c.hdash(ctx,7.5,'rgba(224,112,96,.25)');
+  c.tag(ctx,'↑r₂',0.4,7.8,{c:'rgba(224,112,96,.85)',a:'right'});
+  c.tag(ctx,'↓I₂',2.5,0.3,{c:'rgba(224,112,96,.85)',a:'center',dy:12});
+  c.dot(ctx,7.5,2.5,'rgba(91,196,154,.85)',4);
+  c.vdash(ctx,7.5,'rgba(91,196,154,.25)');c.hdash(ctx,2.5,'rgba(91,196,154,.25)');
+  c.tag(ctx,'↓r₃',0.4,2.8,{c:'rgba(91,196,154,.85)',a:'right'});
+  c.tag(ctx,'↑I₃',7.5,0.3,{c:'rgba(91,196,154,.85)',a:'center',dy:12});
+  ctx.fillStyle=CC.dim;ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('↑r → ↓I (inverzný vzťah)',W-8,18);
+}
+
+function gCyklus(){
+  const g=initC('g-cyklus');if(!g)return;
+  const {ctx,W,H}=g;
+  const c=mk(W,H,[0,13],[70,140],{l:55,r:18,t:30,b:42});
+  ctx.strokeStyle='rgba(201,168,76,.25)';ctx.lineWidth=1.5;ctx.setLineDash([6,5]);
+  ctx.beginPath();ctx.moveTo(c.x(0),c.y(105));ctx.lineTo(c.x(13),c.y(105));ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='rgba(201,168,76,.45)';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('Potenciálny HDP (Y*)',c.x(12.8),c.y(107));
+  c.axes(ctx,'Čas','Reálny HDP');
+  const pts=[];
+  for(let t=0;t<=13;t+=0.04) pts.push([t,105+22*Math.sin(t*Math.PI/3-Math.PI/2)]);
+  c.line(ctx,pts,CC.as,2.6);
+  const phases=[
+    {t:1.5,label:'Expanzia',color:'#5bc49a',dy:-18},
+    {t:3,label:'Vrchol',color:'#e8c66a',dy:-22},
+    {t:4.5,label:'Recesia',color:'#e07060',dy:20},
+    {t:6,label:'Dno',color:'#5ba3d9',dy:22},
+    {t:7.5,label:'Expanzia',color:'#5bc49a',dy:-18},
+    {t:9,label:'Vrchol',color:'#e8c66a',dy:-22},
+    {t:10.5,label:'Recesia',color:'#e07060',dy:20},
+  ];
+  phases.forEach(ph=>{
+    const y=105+22*Math.sin(ph.t*Math.PI/3-Math.PI/2);
+    c.dot(ctx,ph.t,y,ph.color,5);
+    ctx.fillStyle=ph.color;ctx.font='bold 9.5px JetBrains Mono,monospace';ctx.textAlign='center';
+    ctx.fillText(ph.label,c.x(ph.t),c.y(y)+ph.dy);
+  });
+  ctx.fillStyle=CC.dim;ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('Hospodársky cyklus',W-8,18);
+}
+
+function gADAS(){
+  const g=initC('g-adas');if(!g)return;
+  const {ctx,W,H}=g;
+  const c=mk(W,H,[0,10],[0,10],{l:58,r:22,t:30,b:46});
+  c.axes(ctx,'Y (Output)','P (Cenová hladina)');
+  ctx.strokeStyle=CC.lras;ctx.lineWidth=2.2;ctx.setLineDash([5,4]);
+  ctx.beginPath();ctx.moveTo(c.x(6),c.y(0.4));ctx.lineTo(c.x(6),c.y(9.8));ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=CC.lras;ctx.font='bold 11px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText('LRAS',c.x(6),c.y(9.8)-6);
+  c.line(ctx,[[1,2],[9.5,8]],CC.as,2.4);
+  ctx.fillStyle=CC.as;ctx.font='bold 11px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('SRAS',c.x(9.3),c.y(7.8));
+  c.line(ctx,[[0.5,9],[9.5,1.5]],CC.ad,2.4);
+  ctx.fillStyle=CC.ad;ctx.textAlign='left';ctx.fillText('AD',c.x(9.3),c.y(1.7));
+  // Intersection SRAS: P=0.7Y+1.3; AD: P=9.5-0.8Y → 0.7Y+1.3=9.5-0.8Y → 1.5Y=8.2 → Y=5.47, P=5.13
+  c.dot(ctx,5.47,5.13,'#fff',6);
+  c.vdash(ctx,5.47);c.hdash(ctx,5.13);
+  ctx.fillStyle='#fff';ctx.font='bold 11px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('E',c.x(5.55),c.y(5.4));
+  ctx.fillStyle='rgba(255,255,255,.4)';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText('Y*',c.x(6),c.y(-0.3)+12);
+  ctx.fillStyle='rgba(255,255,255,.35)';ctx.textAlign='right';ctx.fillText('P*',c.x(-0.1),c.y(5.13));
+  // Recesna medzera annotation
+  ctx.fillStyle='rgba(91,163,217,.5)';ctx.font='9.5px JetBrains Mono,monospace';ctx.textAlign='center';
+  ctx.fillText('← recesná medzera →',c.x(5.73),c.y(2));
+  ctx.fillStyle='rgba(224,112,96,.5)';ctx.fillText('← inflačná medzera →',c.x(7),c.y(2));
+  ctx.fillStyle=CC.dim;ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('AD–AS rovnováha',W-8,18);
+}
+
+function gADASShift(){
+  const g=initC('g-adas-shift');if(!g)return;
+  const {ctx,W,H}=g;
+  const c=mk(W,H,[0,10],[0,10]);
+  c.axes(ctx,'Y (Output)','P (Cenová hladina)');
+  ctx.strokeStyle=CC.lras;ctx.lineWidth=1.8;ctx.setLineDash([5,4]);
+  ctx.beginPath();ctx.moveTo(c.x(6),c.y(0.4));ctx.lineTo(c.x(6),c.y(9.8));ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=CC.lras;ctx.font='bold 10px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText('LRAS',c.x(6),c.y(9.8)-5);
+  c.line(ctx,[[0.8,2],[9.2,8]],CC.as,2);
+  ctx.fillStyle=CC.as;ctx.font='bold 10px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('SRAS',c.x(9),c.y(7.7));
+  c.line(ctx,[[0.5,8.5],[9,1.5]],'rgba(91,163,217,.4)',1.5,[4,3]);
+  ctx.fillStyle='rgba(91,163,217,.5)';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('AD₁',c.x(8.7),c.y(2.1));
+  c.line(ctx,[[2.5,8.5],[9.5,2.7]],CC.ad,2.3);
+  ctx.fillStyle=CC.ad;ctx.font='bold 10px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('AD₂',c.x(9.3),c.y(3));
+  // Arrow
+  ctx.fillStyle='rgba(91,163,217,.6)';ctx.strokeStyle='rgba(91,163,217,.6)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(c.x(4.5),c.y(5.5));ctx.lineTo(c.x(5.9),c.y(5.5));ctx.stroke();
+  ctx.beginPath();ctx.moveTo(c.x(5.9),c.y(5.5));ctx.lineTo(c.x(5.5),c.y(5.9));ctx.lineTo(c.x(5.5),c.y(5.1));ctx.fill();
+  // E1: AD1: P=9-0.8Y; SRAS: P=0.7Y+1.44 → Y=5.33,P=5.17
+  c.dot(ctx,5.33,5.17,'rgba(255,255,255,.4)',4);
+  ctx.fillStyle='rgba(255,255,255,.4)';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('E₁',c.x(5.4),c.y(5.4));
+  // E2: AD2 (shift +2): P=11-0.8Y; SRAS: P=0.7Y+1.44 → Y=6.37, P=5.9
+  c.dot(ctx,6.37,5.9,'#fff',5);
+  c.vdash(ctx,6.37);c.hdash(ctx,5.9);
+  ctx.fillStyle='#fff';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('E₂',c.x(6.45),c.y(6.1));
+  ctx.fillStyle=CC.dim;ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('Expanzívna AD politika: ↑G/↓T/↑Ms → posun AD₁→AD₂',W-8,18);
+}
+
+function gKriz(){
+  const g=initC('g-kriz');if(!g)return;
+  const {ctx,W,H}=g;
+  const c=mk(W,H,[0,10],[0,10]);
+  c.axes(ctx,'Y (Výstup / Dôchodok)','PE (Plánované výdavky)');
+  c.line(ctx,[[0,0],[10,10]],'rgba(201,168,76,.35)',1.5,[5,4]);
+  c.tag(ctx,'PE = Y  (45°)',8.1,9.3,{c:'rgba(201,168,76,.55)',s:10});
+  // PE = 1.5 + 0.7*Y
+  c.line(ctx,[[0,1.5],[12,9.9]],CC.ad,2.4);
+  c.tag(ctx,'PE = C₀ + MPC·Y',4.5,7.2,{b:true,c:CC.ad});
+  // Y* = 1.5/(1-0.7) = 5
+  c.dot(ctx,5,5,'#fff',6);
+  c.vdash(ctx,5);c.hdash(ctx,5);
+  c.tag(ctx,'Y*',5,0.2,{c:'#fff',a:'center',dy:13});
+  c.tag(ctx,'PE*',0.3,5.1,{c:'#fff',a:'right'});
+  c.dot(ctx,0,1.5,CC.lbl,4);
+  c.tag(ctx,'C₀',0.2,2,{c:CC.lbl});
+  // MPC triangle
+  ctx.strokeStyle='rgba(91,163,217,.4)';ctx.lineWidth=1;ctx.setLineDash([3,2]);
+  ctx.beginPath();ctx.moveTo(c.x(2.5),c.y(3.25));ctx.lineTo(c.x(4.5),c.y(3.25));ctx.lineTo(c.x(4.5),c.y(4.65));ctx.stroke();ctx.setLineDash([]);
+  c.tag(ctx,'ΔY=2',3.5,2.9,{c:'rgba(91,163,217,.6)',a:'center',s:9});
+  c.tag(ctx,'ΔPE=1.4',4.6,3.95,{c:'rgba(91,163,217,.6)',s:9});
+  c.tag(ctx,'MPC=0.7',3.8,4.5,{c:'rgba(91,163,217,.7)',s:9,a:'center'});
+  ctx.fillStyle=CC.dim;ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('Keynesiánsky kríž · Y*=C₀/(1−MPC)',W-8,18);
+}
+
+function gISLM(){
+  const g=initC('g-islm');if(!g)return;
+  const {ctx,W,H}=g;
+  const c=mk(W,H,[0,10],[0,10]);
+  c.axes(ctx,'Y (Output)','r (Úroková sadzba)');
+  // IS: r = 9 - 0.8Y
+  c.line(ctx,[[0.5,8.6],[9.5,1.4]],CC.is,2.4);
+  ctx.fillStyle=CC.is;ctx.font='bold 12px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('IS',c.x(9.2),c.y(1.2));
+  // LM: r = 0.55Y - 0.5
+  c.line(ctx,[[1,0.05],[9.5,4.725]],CC.lm,2.4);
+  ctx.fillStyle=CC.lm;ctx.font='bold 12px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('LM',c.x(9.2),c.y(4.6));
+  // Intersection: 9-0.8Y=0.55Y-0.5 → 9.5=1.35Y → Y*≈7.04, r*=9-0.8*7.04=3.37
+  const Ys=9.5/1.35, rs=9-0.8*Ys;
+  c.dot(ctx,Ys,rs,'#fff',6);
+  c.vdash(ctx,Ys);c.hdash(ctx,rs);
+  ctx.fillStyle='#fff';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText('Y*',c.x(Ys),c.y(-0.2)+12);
+  ctx.textAlign='right';ctx.fillText('r*',c.x(0.3),c.y(rs));
+  // IS shift arrow (fiscal expansion)
+  ctx.strokeStyle='rgba(160,107,232,.5)';ctx.lineWidth=1.2;
+  c.line(ctx,[[2.5,8.6],[9.5,3.4]],'rgba(160,107,232,.35)',1.2,[4,3]);
+  ctx.fillStyle='rgba(160,107,232,.5)';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText("IS' (↑G)",c.x(9.3),c.y(3.3));
+  ctx.fillStyle=CC.dim;ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('IS–LM Model',W-8,18);
+}
+
+function gPhillips(){
+  const g=initC('g-phillips');if(!g)return;
+  const {ctx,W,H}=g;
+  const c=mk(W,H,[0,12],[0,12],{l:58,r:22,t:30,b:46});
+  c.axes(ctx,'U (Nezamestnanosť %)','π (Inflácia %)');
+  // NAIRU at U=6
+  ctx.strokeStyle='rgba(224,112,96,.35)';ctx.lineWidth=1.2;ctx.setLineDash([4,3]);
+  ctx.beginPath();ctx.moveTo(c.x(6),c.y(0.3));ctx.lineTo(c.x(6),c.y(11.5));ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='rgba(224,112,96,.6)';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('NAIRU',c.x(6.1),c.y(11));
+  // LRPC
+  ctx.strokeStyle=CC.lras;ctx.lineWidth=2.8;
+  ctx.beginPath();ctx.moveTo(c.x(6),c.y(0.5));ctx.lineTo(c.x(6),c.y(10.5));ctx.stroke();
+  ctx.fillStyle=CC.lras;ctx.font='bold 11px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('LRPC',c.x(6.15),c.y(10));
+  // SRPC1: π = 9 - 1.2*U
+  const srpc1=[];for(let u=0.5;u<=11.5;u+=0.15) srpc1.push([u,Math.max(0.1,9-1.2*u)]);
+  c.line(ctx,srpc1,CC.pc,2.4);
+  ctx.fillStyle=CC.pc;ctx.font='bold 11px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('SRPC₁',c.x(2),c.y(9-1.2*2)+(-4));
+  // SRPC2: π = 12 - 1.2*U (shift up = higher expectations)
+  const srpc2=[];for(let u=0.5;u<=11.5;u+=0.15) srpc2.push([u,Math.max(0.1,12-1.2*u)]);
+  c.line(ctx,srpc2,'rgba(212,192,96,.45)',1.5,[4,3]);
+  ctx.fillStyle='rgba(212,192,96,.55)';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('SRPC₂ (↑π_e)',c.x(2),c.y(12-1.2*2)+(-4));
+  // Points on SRPC1
+  [[6,1.8,'E₁'],[3,5.4,'A'],[9,0.2,'B']].forEach(([u,pi,lbl])=>{
+    c.dot(ctx,u,pi,'#fff',4.5);
+    c.tag(ctx,lbl,u+0.2,pi+0.5,{c:'rgba(255,255,255,.7)',s:10});
+  });
+  ctx.fillStyle=CC.dim;ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('Phillipsova krivka · SRPC vs LRPC',W-8,18);
+}
+
+function gTrhPrace(){
+  const g=initC('g-trh-prace');if(!g)return;
+  const {ctx,W,H}=g;
+  const c=mk(W,H,[0,10],[0,10]);
+  c.axes(ctx,'L (Práca / Zamestnanosť)','W (Mzda)');
+  c.line(ctx,[[1,8.5],[9,1.5]],CC.ad,2.4);
+  ctx.fillStyle=CC.ad;ctx.font='bold 11px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('Ld (Dopyt po práci)',c.x(9.2),c.y(2.1));
+  c.line(ctx,[[1,1.5],[9,8.5]],CC.as,2.4);
+  ctx.fillStyle=CC.as;ctx.font='bold 11px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('Ls (Ponuka práce)',c.x(9.2),c.y(7.9));
+  c.dot(ctx,5,5,'#fff',6);
+  c.vdash(ctx,5);c.hdash(ctx,5);
+  ctx.fillStyle='#fff';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText('L*',c.x(5),c.y(-0.3)+12);
+  ctx.textAlign='right';ctx.fillText('W*',c.x(0.3),c.y(5));
+  // Min wage
+  ctx.strokeStyle='rgba(224,112,96,.7)';ctx.lineWidth=1.8;ctx.setLineDash([4,3]);
+  ctx.beginPath();ctx.moveTo(c.x(0),c.y(6.5));ctx.lineTo(c.x(10),c.y(6.5));ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='rgba(224,112,96,.75)';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('W_min (min. mzda)',c.x(0.2),c.y(7));
+  // Ld at W=6.5: 9.5-0.875L=6.5 → L=3.43; Ls at W=6.5: 0.875L+0.625=6.5 → L=6.71
+  ctx.strokeStyle='rgba(224,112,96,.85)';ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(c.x(3.43),c.y(6.5));ctx.lineTo(c.x(6.71),c.y(6.5));ctx.stroke();
+  ctx.fillStyle='rgba(224,112,96,.8)';ctx.font='9.5px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText('← nezamestnanosť →',c.x(5.07),c.y(7.2));
+  c.dot(ctx,3.43,6.5,'rgba(224,112,96,.85)',4);
+  c.dot(ctx,6.71,6.5,'rgba(224,112,96,.85)',4);
+  ctx.fillStyle=CC.dim;ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('Trh práce · rovnováha a efekt min. mzdy',W-8,18);
+}
+
+function gFiskalna(){
+  const g=initC('g-fiskalna');if(!g)return;
+  const {ctx,W,H}=g;
+  const c=mk(W,H,[0,10],[0,10]);
+  c.axes(ctx,'Y (Output)','P (Cenová hladina)');
+  ctx.strokeStyle=CC.lras;ctx.lineWidth=1.8;ctx.setLineDash([5,4]);
+  ctx.beginPath();ctx.moveTo(c.x(6),c.y(0.4));ctx.lineTo(c.x(6),c.y(9.8));ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=CC.lras;ctx.font='bold 10px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText('LRAS',c.x(6),c.y(9.8)-5);
+  c.line(ctx,[[0.8,2],[9.2,8]],CC.as,2);
+  ctx.fillStyle=CC.as;ctx.font='bold 10px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('SRAS',c.x(9),c.y(7.7));
+  // Original AD
+  c.line(ctx,[[0.5,8.5],[9,1.5]],'rgba(91,163,217,.4)',1.5,[4,3]);
+  ctx.fillStyle='rgba(91,163,217,.5)';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('AD₁',c.x(8.8),c.y(2));
+  // Expansionary shift
+  c.line(ctx,[[2.5,8.5],[9.5,2.8]],CC.ad,2.3);
+  ctx.fillStyle=CC.ad;ctx.font='bold 10px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('AD₂ (↑G)',c.x(9.3),c.y(3));
+  // Restrictive shift (left)
+  c.line(ctx,[[-0.5,7.5],[8,0.5]],'rgba(224,112,96,.4)',1.5,[4,3]);
+  ctx.fillStyle='rgba(224,112,96,.5)';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('AD₀ (↑T)',c.x(3.5),c.y(1.2));
+  // E points
+  // E0: AD0 P=8-0.9Y; SRAS P=0.7Y+1.44 → Y=4.08, P=4.3
+  c.dot(ctx,4.08,4.3,'rgba(224,112,96,.7)',4);c.tag(ctx,'E₀',4.1,4.6,{c:'rgba(224,112,96,.7)',s:10});
+  // E1: AD1 P=9-0.8Y; SRAS P=0.7Y+1.44 → Y=5.33, P=5.17
+  c.dot(ctx,5.33,5.17,'rgba(255,255,255,.5)',5);c.tag(ctx,'E₁',5.4,5.4,{c:'rgba(255,255,255,.6)',s:10});
+  // E2: AD2 P=11-0.8Y; SRAS P=0.7Y+1.44 → Y=6.37, P=5.9
+  c.dot(ctx,6.37,5.9,'#fff',5);c.tag(ctx,'E₂',6.45,6.1,{c:'#fff',s:10});
+  ctx.fillStyle=CC.dim;ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('Fiškálna politika · vplyv na Y a P',W-8,18);
+}
+
+function gMenova(){
+  const g=initC('g-menova');if(!g)return;
+  const {ctx,W,H}=g;
+  const c=mk(W,H,[0,10],[0,10]);
+  c.axes(ctx,'M (Peňažná zásoba)','r (Úroková sadzba)');
+  // Md (downward)
+  c.line(ctx,[[0.5,9.5],[9.5,0.5]],CC.ad,2.4);
+  ctx.fillStyle=CC.ad;ctx.font='bold 11px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('Md (Dopyt po peniazoch)',c.x(1.5),c.y(9));
+  // Ms1 (vertical)
+  ctx.strokeStyle=CC.as;ctx.lineWidth=2.4;
+  ctx.beginPath();ctx.moveTo(c.x(4.5),c.y(0.5));ctx.lineTo(c.x(4.5),c.y(9.5));ctx.stroke();
+  ctx.fillStyle=CC.as;ctx.font='bold 11px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('Ms₁',c.x(4.55),c.y(9));
+  // Ms2 (shifted right - expansion)
+  ctx.strokeStyle='rgba(91,196,154,.45)';ctx.lineWidth=1.8;ctx.setLineDash([4,3]);
+  ctx.beginPath();ctx.moveTo(c.x(6.5),c.y(0.5));ctx.lineTo(c.x(6.5),c.y(9.5));ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='rgba(91,196,154,.55)';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText('Ms₂ (↑CB)',c.x(6.55),c.y(9));
+  // Arrow
+  ctx.fillStyle='rgba(91,196,154,.6)';ctx.strokeStyle='rgba(91,196,154,.6)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(c.x(4.8),c.y(5.5));ctx.lineTo(c.x(6.2),c.y(5.5));ctx.stroke();
+  ctx.beginPath();ctx.moveTo(c.x(6.2),c.y(5.5));ctx.lineTo(c.x(5.8),c.y(5.9));ctx.lineTo(c.x(5.8),c.y(5.1));ctx.fill();
+  // E1: Ms=4.5 → Md: r=10-M=5.5
+  c.dot(ctx,4.5,5.5,'rgba(255,255,255,.5)',4);c.hdash(ctx,5.5,'rgba(255,255,255,.2)');
+  ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('r₁',c.x(0.3),c.y(5.5));
+  // E2: Ms=6.5 → r=3.5
+  c.dot(ctx,6.5,3.5,'#fff',5);c.hdash(ctx,3.5);
+  ctx.fillStyle='#fff';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('r₂↓',c.x(0.3),c.y(3.5));
+  ctx.fillStyle=CC.dim;ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('Trh peňazí · ↑Ms (CB) → ↓r',W-8,18);
+}
+
+function gKurz(){
+  const g=initC('g-kurz');if(!g)return;
+  const {ctx,W,H}=g;
+  const c=mk(W,H,[0,10],[0,10]);
+  c.axes(ctx,'Q (Množstvo meny)','e (Menový kurz)');
+  c.line(ctx,[[1,8.5],[9,1.5]],CC.ad,2.4);
+  ctx.fillStyle=CC.ad;ctx.font='bold 11px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('D (Dopyt po mene)',c.x(9.2),c.y(2));
+  c.line(ctx,[[1,1.5],[9,8.5]],CC.as,2.4);
+  ctx.fillStyle=CC.as;ctx.font='bold 11px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('S (Ponuka meny)',c.x(9.2),c.y(7.9));
+  c.dot(ctx,5,5,'#fff',6);c.vdash(ctx,5);c.hdash(ctx,5);
+  ctx.fillStyle='#fff';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText('Q*',c.x(5),c.y(-0.3)+12);
+  ctx.textAlign='right';ctx.fillText('e*',c.x(0.3),c.y(5));
+  // Shifted D (right - more exports / capital inflow)
+  c.line(ctx,[[3,8.5],[9.5,3.2]],CC.ad,1.5,[4,3]);
+  ctx.fillStyle='rgba(91,163,217,.6)';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText("D' (↑export)",c.x(9.3),c.y(3.5));
+  // New E2: D'=10-0.7Q; S=0.7Q+0.8 → 10-0.7Q=0.7Q+0.8 → Q=6.57, e=5.4
+  c.dot(ctx,6.57,5.4,'rgba(91,163,217,.8)',5);
+  c.hdash(ctx,5.4,'rgba(91,163,217,.3)');
+  ctx.fillStyle='rgba(91,163,217,.7)';ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('e*↑',c.x(0.3),c.y(5.4));
+  ctx.fillStyle=CC.dim;ctx.font='10px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('Trh devíz · ↑export → ↑dopyt po mene → ↑e',W-8,18);
+}
+
+// ── Dispatch ──
+const chartMap = {
+  0:['g-hdp'],
+  1:['g-spotreba','g-investicie'],
+  2:['g-cyklus'],
+  3:['g-adas','g-adas-shift'],
+  4:['g-kriz','g-islm'],
+  5:['g-phillips'],
+  6:['g-trh-prace'],
+  7:['g-fiskalna','g-menova'],
+  8:['g-kurz'],
+};
+const drawFns = {
+  'g-hdp':gHDP,'g-spotreba':gSpotreba,'g-investicie':gInvesticie,
+  'g-cyklus':gCyklus,'g-adas':gADAS,'g-adas-shift':gADASShift,
+  'g-kriz':gKriz,'g-islm':gISLM,'g-phillips':gPhillips,
+  'g-trh-prace':gTrhPrace,'g-fiskalna':gFiskalna,'g-menova':gMenova,'g-kurz':gKurz,
+};
+function drawSection(i){
+  (chartMap[i]||[]).forEach(id=>{if(drawFns[id])setTimeout(()=>drawFns[id](),0);});
+}
+window.addEventListener('resize',()=>{
+  const active=document.querySelector('.section.active');
+  if(active){const i=parseInt(active.id.replace('sec',''));drawSection(i);}
+});
+document.addEventListener('DOMContentLoaded',()=>drawSection(0));
+
+// keyboard shortcuts
+document.addEventListener('keydown', e=>{
+  if(document.getElementById('quiz-section').classList.contains('active')){
+    if(e.key==='ArrowRight') nextCard();
+    if(e.key==='ArrowLeft') prevCard();
+    if(e.key===' '){e.preventDefault();flipCard();}
+  }
+});
+</script>
+</body>
+</html>
